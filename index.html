@@ -209,6 +209,12 @@ details.set > summary::-webkit-details-marker{display:none}
     <button class="primary cta" data-go="drill" id="home-drill">🎯 Put me on the spot</button>
   </div>
 
+  <div class="card hide" id="inst-card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">📲</span>Install Speak Up on your phone</h2>
+    <p class="muted small" id="inst-msg">Get its own icon on your home screen. It opens full screen and works offline.</p>
+    <button class="primary big hide" id="inst-btn">Install app</button>
+  </div>
+
   <div class="card">
     <h2><span class="ico t">✅</span>Today's 5-minute workout</h2>
     <p class="muted small" id="wk-sub">Three small steps. Do them before your first meeting and the nerves have less to grab on to.</p>
@@ -1160,6 +1166,30 @@ BADGES.forEach(([id,,,test]) => { if (!S.badges[id] && test()) S.badges[id] = Da
 const start = (location.hash || "").slice(1);
 go(TITLES[start] ? start : "home");
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+/* ---------- install ---------- */
+(() => {
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (standalone) return;
+  const card = $("#inst-card"), btn = $("#inst-btn"), msg = $("#inst-msg");
+  let deferred = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferred = e; card.classList.remove("hide"); btn.classList.remove("hide");
+    msg.textContent = "Get its own microphone icon on your home screen. It opens full screen and works offline."; });
+  btn.onclick = async () => { if (!deferred) return; deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; btn.classList.add("hide");
+    if (r && r.outcome === "accepted") { card.classList.add("hide"); toast("Installing. Look for Speak Up on your home screen."); } };
+  addEventListener("appinstalled", () => { card.classList.add("hide"); toast("Installed. Open Speak Up from your home screen."); });
+  setTimeout(() => {
+    if (deferred) return;
+    const ua = navigator.userAgent;
+    const ios = /iPhone|iPad|iPod/.test(ua);
+    const inApp = /; wv\)|FBAN|FBAV|Instagram|Line\/|GSA\//.test(ua) || (/Android/.test(ua) && !/Chrome\//.test(ua));
+    card.classList.remove("hide");
+    msg.innerHTML = ios
+      ? "On iPhone: open this page in <b>Safari</b>, tap the <b>Share</b> button, then <b>Add to Home Screen</b>."
+      : inApp
+      ? "This page is open inside another app's browser, which can't install apps. Tap <b>⋮</b> and choose <b>Open in Chrome</b>, then come back to this card."
+      : "If an <b>Install</b> button doesn't appear here, Speak Up may already be installed: check your app drawer for the microphone icon. Otherwise tap <b>⋮</b> in Chrome and choose <b>Add to Home screen</b> or <b>Install app</b>.";
+  }, 4000);
+})();
 </script>
 </body>
 </html>
