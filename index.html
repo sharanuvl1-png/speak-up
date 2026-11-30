@@ -95,12 +95,95 @@ textarea{min-height:70px}
 svg.spark{width:100%;height:70px}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
+#run-timer.prep{color:var(--muted)}
 .hide{display:none!important}
 audio{width:100%;margin-top:6px}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .kpi div{background:var(--soft);border-radius:10px;padding:8px;font-size:13px}
 .kpi b{display:block;font-size:14px}
+
+/* ---------- v2 look ---------- */
+:root{ --grad1:#12324a; --grad2:#1f5f86; --grad3:#e07a2e; --gold:#f2b544; --violet:#6b5bd6; --teal:#1f9d8f; --rose:#d9546b; }
+html,body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:linear-gradient(135deg,var(--grad1),var(--grad2));box-shadow:0 2px 12px rgba(0,0,0,.12)}
+header.hero-on{display:none}
+.card{border:0;box-shadow:0 1px 2px rgba(16,32,48,.06),0 6px 20px rgba(16,32,48,.06);border-radius:18px;padding:16px}
+@media (prefers-color-scheme: dark){ .card{box-shadow:0 1px 0 rgba(255,255,255,.04) inset} }
+.card h2{font-size:18px;display:flex;align-items:center;gap:8px}
+.ico{flex:0 0 32px;width:32px;height:32px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:17px;background:var(--soft)}
+.ico.o{background:rgba(224,122,46,.15)} .ico.b{background:rgba(31,95,134,.15)} .ico.v{background:rgba(107,91,214,.15)} .ico.t{background:rgba(31,157,143,.15)} .ico.g{background:rgba(242,181,68,.2)} .ico.r{background:rgba(217,84,107,.15)}
+button{transition:transform .08s ease, filter .15s}
+button:active{transform:scale(.97)}
+button.primary{background:linear-gradient(135deg,#f08a3e,#d9662a);box-shadow:0 4px 14px rgba(224,122,46,.35)}
+.chip.on{box-shadow:0 2px 8px rgba(18,50,74,.25)}
+
+/* hero */
+.hero{position:relative;margin:-14px -16px 14px;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(240,147,74,.55) 0%,transparent 55%),linear-gradient(160deg,#0f2a3e 0%,#1b4f72 70%,#256a8f 100%);
+  border-radius:0 0 28px 28px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero .hi{font-size:14px;opacity:.85;margin:0}
+.hero h1{margin:2px 0 14px;font-size:24px;line-height:1.2;letter-spacing:-.2px}
+.lvl{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;backdrop-filter:blur(6px)}
+.ring{position:relative;flex:0 0 74px;width:74px;height:74px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ring .num b{font-size:24px} .ring .num small{font-size:10px;opacity:.8;letter-spacing:.6px;text-transform:uppercase}
+.lvl .name{font-weight:700;font-size:16px}
+.lvl .nx{font-size:13px;opacity:.85;margin-top:2px}
+.hstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.hstats div{background:rgba(255,255,255,.1);border-radius:14px;padding:8px 6px;text-align:center}
+.hstats b{display:block;font-size:20px} .hstats small{font-size:11px;opacity:.8}
+.hero .cta{margin-top:14px;width:100%;font-size:18px;padding:16px;border-radius:16px}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:14px;border-radius:18px;background:var(--card);box-shadow:0 1px 2px rgba(16,32,48,.06),0 6px 20px rgba(16,32,48,.06);min-height:96px}
+.tile b{font-size:15px} .tile small{color:var(--muted);font-size:12px;line-height:1.3}
+
+/* daily workout */
+.wk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:0}
+.wk .d{flex:0 0 30px;height:30px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--muted)}
+.wk.done .d{background:var(--good);border-color:var(--good);color:#fff}
+.wk .tx{flex:1} .wk .tx b{display:block;font-size:15px} .wk .tx small{color:var(--muted);font-size:13px}
+.wk button{flex:0 0 auto;padding:8px 14px;min-height:38px;font-size:14px}
+.wk.done button{opacity:.55}
+.pbar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 2px}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--good));border-radius:99px;transition:width .5s}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bdg{text-align:center;padding:10px 4px;border-radius:14px;background:var(--soft);font-size:11px;line-height:1.25;color:var(--muted)}
+.bdg .e{font-size:26px;display:block;margin-bottom:4px;filter:grayscale(1);opacity:.35}
+.bdg.on{background:linear-gradient(160deg,rgba(242,181,68,.22),rgba(224,122,46,.14));color:var(--ink);font-weight:600}
+.bdg.on .e{filter:none;opacity:1}
+.levels{list-style:none;margin:8px 0 0;padding:0}
+.levels li{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:14px;color:var(--muted)}
+.levels li .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.levels li.on{color:var(--ink);font-weight:600} .levels li.on .n{background:var(--accent);color:#fff}
+.levels li.done .n{background:var(--good);color:#fff}
+
+/* drill ring timer */
+.tring{position:relative;width:190px;height:190px;margin:8px auto 4px}
+.tring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.tring .timer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;font-size:52px}
+.tring .timer small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.quick span{font-size:13px;background:var(--soft);padding:5px 10px;border-radius:999px}
+details.set{border:0;padding:0}
+details.set > summary{color:var(--accent);font-weight:600;list-style:none}
+details.set > summary::-webkit-details-marker{display:none}
+
+/* reward */
+.reward{text-align:center;padding:16px;border-radius:18px;margin:0 0 12px;color:#fff;background:linear-gradient(135deg,#1b4f72,#6b5bd6);box-shadow:0 8px 24px rgba(107,91,214,.3)}
+.reward b{font-size:30px;display:block}
+.reward .nb{margin-top:8px;font-size:14px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .45s ease-out}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
@@ -111,29 +194,44 @@ audio{width:100%;margin-top:6px}
 
 <!-- HOME -->
 <section class="view on" id="v-home">
-  <div class="card">
-    <h2 id="greet">Ready for a quick rep?</h2>
-    <p class="muted" id="insight">You said that after about five minutes you're confident. These drills train the first 60 seconds, so that five-minute version of you arrives on cue.</p>
-    <div class="stats">
-      <div class="stat"><b id="s-streak">0</b><small>day streak</small></div>
-      <div class="stat"><b id="s-week">0</b><small>reps this week</small></div>
-      <div class="stat"><b id="s-min">0</b><small>minutes spoken</small></div>
+  <div class="hero">
+    <p class="hi" id="greet">Good morning</p>
+    <h1>Your confident self, in the first minute.</h1>
+    <div class="lvl" data-go="prog">
+      <div class="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8"/><circle id="lv-arc" cx="40" cy="40" r="34" fill="none" stroke="#f2b544" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition:stroke-dashoffset .8s"/></svg><div class="num"><small>Level</small><b id="lv-n">1</b></div></div>
+      <div><div class="name" id="lv-name">Finding your voice</div><div class="nx" id="lv-next">Do your first rep to start climbing.</div></div>
     </div>
+    <div class="hstats">
+      <div><b id="s-streak">0</b><small>🔥 day streak</small></div>
+      <div><b id="s-week">0</b><small>reps this week</small></div>
+      <div><b id="s-min">0</b><small>minutes spoken</small></div>
+    </div>
+    <button class="primary cta" data-go="drill" id="home-drill">🎯 Put me on the spot</button>
   </div>
-  <button class="primary big" data-go="drill" id="home-drill">🎯 Put me on the spot (60 s)</button>
-  <div style="height:8px"></div>
-  <div class="row">
-    <button data-go="calm">🌬 Calm in 90 s</button>
-    <button data-go="warm">🚀 Warm up for a meeting</button>
-  </div>
-  <div style="height:12px"></div>
+
   <div class="card">
-    <h2>This week's speak-up challenges</h2>
+    <h2><span class="ico t">✅</span>Today's 5-minute workout</h2>
+    <p class="muted small" id="wk-sub">Three small steps. Do them before your first meeting and the nerves have less to grab on to.</p>
+    <div class="pbar"><i id="wk-bar" style="width:0"></i></div>
+    <div id="workout"></div>
+  </div>
+
+  <div class="tiles">
+    <button class="tile" data-go="calm"><span class="ico t">🌬</span><b>Calm in 90 s</b><small>Breathing routine before you speak</small></button>
+    <button class="tile" data-go="warm"><span class="ico o">🚀</span><b>Meeting warm-up</b><small>Plan and rehearse your first 30 s</small></button>
+    <button class="tile" data-go="kit"><span class="ico v">🧭</span><b>Frameworks</b><small>PREP, headline first and more</small></button>
+    <button class="tile" id="tile-biz"><span class="ico b">💼</span><b>Business lens</b><small>Turn a people win into impact</small></button>
+  </div>
+
+  <p class="muted small" id="insight" style="margin:0 4px 12px">You said that after about five minutes you're confident. These drills train the first 60 seconds, so that five-minute version of you arrives on cue.</p>
+
+  <div class="card">
+    <h2><span class="ico o">🏁</span>This week's speak-up challenges</h2>
     <p class="muted small">Small moves for real meetings, so you speak even when there isn't a big point to make. Tick them as you do them.</p>
     <div id="challenges"></div>
   </div>
   <div class="card">
-    <h2>Today's opener to try</h2>
+    <h2><span class="ico g">💬</span>Today's opener to try</h2>
     <div id="tip"></div>
   </div>
 </section>
@@ -142,8 +240,17 @@ audio{width:100%;margin-top:6px}
 <section class="view" id="v-drill">
   <div id="drill-setup">
     <div class="card">
-      <h2>Hot seat</h2>
+      <h2><span class="ico o">🎯</span>Hot seat</h2>
       <p class="muted small">A question appears, you get a few seconds, then you talk. Like being called on in a meeting.</p>
+      <div class="quick" id="quick"></div>
+      <p class="q">How nervous do you feel right now?</p>
+      <div class="rate" id="nerv-before"></div>
+      <p class="muted small" style="margin-top:4px">1 = calm, 5 = very nervous</p>
+      <div style="height:10px"></div>
+      <button class="primary big" id="go-drill">Start</button>
+    </div>
+    <div class="card">
+    <details class="set" id="set-box"><summary>⚙️ Change question type, timing and recording</summary>
       <label>Kind of question</label>
       <div class="chips" id="cat-chips"></div>
       <label>Framework to lean on</label>
@@ -156,21 +263,16 @@ audio{width:100%;margin-top:6px}
       <div class="chips" id="rec-chips"></div>
       <label>Live transcript (counts filler words and pace; uses Chrome's speech service)</label>
       <div class="chips" id="stt-chips"></div>
+    </details>
     </div>
-    <div class="card">
-      <p class="q">How nervous do you feel right now?</p>
-      <div class="rate" id="nerv-before"></div>
-      <p class="muted small" style="margin-top:4px">1 = calm, 5 = very nervous</p>
-    </div>
-    <button class="primary big" id="go-drill">Start</button>
   </div>
 
   <div id="drill-run" class="hide">
     <div class="card">
       <span class="tag" id="run-cat"></span><span class="tag" id="run-fw"></span>
       <div class="prompt" id="run-prompt"></div>
-      <div class="timer" id="run-timer">0</div>
-      <div class="bar"><i id="run-bar"></i></div>
+      <div class="tring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--line)" stroke-width="12"/><circle id="run-arc" cx="100" cy="100" r="88" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="552.9" stroke-dashoffset="552.9"/></svg><div class="timer" id="run-tw"><small id="run-ph">Think</small><span id="run-timer">0</span></div></div>
+      <div class="bar hide"><i id="run-bar"></i></div>
       <div class="segs" id="run-segs"></div>
       <div class="cue" id="run-cue"></div>
       <p class="muted small" id="run-status" style="margin-top:8px"></p>
@@ -183,7 +285,7 @@ audio{width:100%;margin-top:6px}
   </div>
 
   <div id="drill-review" class="hide">
-    <div class="card">
+    <div class="card" id="rev-card">
       <h2>Nice. That's a rep.</h2>
       <p class="muted small" id="rev-prompt"></p>
       <div id="rev-audio"></div>
@@ -191,7 +293,7 @@ audio{width:100%;margin-top:6px}
       <div id="rev-transcript"></div>
     </div>
     <div class="card">
-      <h2>Quick self-review</h2>
+      <h2><span class="ico v">🪞</span>Quick self-review</h2>
       <p class="muted small">Be kind and honest. 1 = not yet, 5 = nailed it.</p>
       <div id="rev-rates"></div>
       <p class="q">How nervous do you feel now?</p>
@@ -209,7 +311,7 @@ audio{width:100%;margin-top:6px}
 <!-- WARM UP -->
 <section class="view" id="v-warm">
   <div class="card">
-    <h2>Warm up for a meeting</h2>
+    <h2><span class="ico o">🚀</span>Warm up for a meeting</h2>
     <p class="muted small">Your nerves fade after a few minutes of talking. So do those minutes before the meeting: plan your first line and say it out loud three times.</p>
     <label>What's the meeting or topic?</label>
     <input type="text" id="w-topic" placeholder="Quarterly business review with the VP">
@@ -225,7 +327,7 @@ audio{width:100%;margin-top:6px}
     <button class="primary big" id="w-build">Build my opening</button>
   </div>
   <div class="card hide" id="w-out-card">
-    <h2>Your first 30 seconds</h2>
+    <h2><span class="ico g">⏱</span>Your first 30 seconds</h2>
     <div class="out" id="w-out"></div>
     <p class="muted small">Say it out loud three times. Each time a little slower, with a pause after the headline.</p>
     <div id="w-reps"></div>
@@ -239,26 +341,26 @@ audio{width:100%;margin-top:6px}
 <!-- TOOLKIT -->
 <section class="view" id="v-kit">
   <div class="card">
-    <h2>Opening frameworks</h2>
+    <h2><span class="ico v">🧭</span>Opening frameworks</h2>
     <p class="muted small">Pick one before you speak. A structure gives your nerves something to hold on to.</p>
     <div id="fw-list"></div>
   </div>
   <div class="card">
-    <h2>First-10-seconds lines</h2>
+    <h2><span class="ico g">💬</span>First-10-seconds lines</h2>
     <p class="muted small">Starters you can say on autopilot while your brain catches up.</p>
     <ul class="list" id="openers"></ul>
   </div>
   <div class="card">
-    <h2>Buying a few seconds, gracefully</h2>
+    <h2><span class="ico t">⏳</span>Buying a few seconds, gracefully</h2>
     <ul class="list" id="buytime"></ul>
   </div>
   <div class="card">
-    <h2>Business lens: say it like a business leader</h2>
+    <h2 id="biz-lens"><span class="ico b">💼</span>Business lens: say it like a business leader</h2>
     <p class="muted small">Same work, framed in what leadership cares about: revenue, cost, customers, risk and strategy. Plug in your own numbers; this app never guesses them.</p>
     <div id="lens"></div>
   </div>
   <div class="card">
-    <h2>Translate a people win into business impact</h2>
+    <h2 id="biz-tr"><span class="ico o">🔁</span>Translate a people win into business impact</h2>
     <label>What you or your team did</label>
     <input type="text" id="t-did" placeholder="Cross-trained tier-1 on billing issues">
     <label>Which metric moved (with your real number)</label>
@@ -279,7 +381,7 @@ audio{width:100%;margin-top:6px}
 <!-- CALM -->
 <section class="view" id="v-calm">
   <div class="card">
-    <h2>Calm in 90 seconds</h2>
+    <h2><span class="ico t">🌬</span>Calm in 90 seconds</h2>
     <p class="muted small">Use this right before a talk, a meeting where you might be called on, or after a drill that felt shaky.</p>
     <div class="breath" id="breath"><span id="breath-t">Ready</span></div>
     <p class="muted small" id="calm-hint" style="text-align:center;min-height:38px"></p>
@@ -290,19 +392,36 @@ audio{width:100%;margin-top:6px}
     <div id="calm-steps" style="margin-top:10px"></div>
   </div>
   <div class="card">
-    <h2>When you're put on the spot</h2>
+    <h2><span class="ico o">⚡</span>When you're put on the spot</h2>
     <ol id="spot" style="padding-left:20px;margin:6px 0"></ol>
   </div>
   <div class="card">
-    <h2>Reframes that help</h2>
+    <h2><span class="ico v">💭</span>Reframes that help</h2>
     <ul class="list" id="reframes"></ul>
   </div>
 </section>
 
 <!-- PROGRESS -->
 <section class="view" id="v-prog">
+  <div id="reward"></div>
   <div class="card">
-    <h2>Your progress</h2>
+    <h2><span class="ico g">🏆</span>Your level</h2>
+    <div class="row" style="align-items:center;flex-wrap:nowrap">
+      <div style="flex:1"><div style="font-weight:700;font-size:17px" id="pl-name"></div><div class="muted small" id="pl-next"></div></div>
+      <div style="flex:0 0 auto;font-weight:800;font-size:22px;color:var(--accent)" id="pl-xp"></div>
+    </div>
+    <div class="pbar"><i id="pl-bar" style="width:0;background:linear-gradient(90deg,var(--gold),var(--accent))"></i></div>
+    <details><summary class="small">How you earn XP and the six levels</summary>
+      <p class="muted small">Hot-seat rep 10 XP + 1 per 10 s spoken (+5 with no thinking time) · warm-up 15 · calm routine 5 · weekly challenge 5 · full daily workout bonus 20.</p>
+      <ul class="levels" id="pl-levels"></ul>
+    </details>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎖</span>Badges <span class="muted small" id="bd-count" style="margin-left:auto;font-weight:400"></span></h2>
+    <div class="badges" id="badges"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">📈</span>Your progress</h2>
     <div class="stats">
       <div class="stat"><b id="p-total">0</b><small>reps</small></div>
       <div class="stat"><b id="p-calm">–</b><small>nerves eased</small></div>
@@ -315,11 +434,11 @@ audio{width:100%;margin-top:6px}
     <p class="muted small" id="p-note"></p>
   </div>
   <div class="card">
-    <h2>Your reps</h2>
+    <h2><span class="ico o">🎙</span>Your reps</h2>
     <ul class="list" id="p-list"></ul>
   </div>
   <div class="card">
-    <h2>Your data</h2>
+    <h2><span class="ico t">🔒</span>Your data</h2>
     <p class="muted small">Everything (ratings, notes and recordings) stays on this phone. Nothing is uploaded. Keep work details general if you like.</p>
     <div class="row">
       <button class="ghost" id="d-export">Export notes</button>
@@ -527,7 +646,10 @@ let S;
 function load(){
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
   S.sessions ||= []; S.ch ||= {}; S.prefs ||= { cat: "biz", fw: "auto", prep: 10, dur: 60, rec: true, stt: false }; S.warm ||= {};
+  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.warmN ||= 0; S.dailyDone ||= 0;
+  if (typeof S.xp !== "number") S.xp = S.sessions.reduce((a,r) => a + repXP(r), 0);
 }
+function repXP(r){ return (r.spoken >= 3 ? 10 + Math.floor((r.spoken||0)/10) : 0) + (r.prep === 0 && r.spoken >= 3 ? 5 : 0); }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){ toast("Couldn't save on this phone"); } }
 load();
 
@@ -574,6 +696,58 @@ function chips(el, opts, val, on){
   el.onclick = e => { const b = e.target.closest("button"); if(!b) return; el.querySelectorAll(".chip").forEach(x=>x.classList.remove("on")); b.classList.add("on"); on(b.dataset.v); };
 }
 
+/* ---------- levels, XP and badges ---------- */
+const LEVELS = [[0,"Finding your voice"],[60,"Warming up"],[180,"Steady starter"],[400,"Spot-ready"],[750,"Business voice"],[1250,"Boardroom ready"]];
+function levelOf(xp){ let i = 0; LEVELS.forEach((l,k) => { if (xp >= l[0]) i = k; }); const nx = LEVELS[i+1]; return { n: i+1, name: LEVELS[i][1], lo: LEVELS[i][0], hi: nx ? nx[0] : null, next: nx ? nx[1] : null, pct: nx ? (xp - LEVELS[i][0]) / (nx[0] - LEVELS[i][0]) : 1 }; }
+function maxStreak(){
+  const days = [...new Set(S.sessions.map(s => dayKey(s.t)))].sort(); let best = 0, cur = 0, prev = null;
+  days.forEach(d => { const t = new Date(d+"T12:00"); cur = prev && (t - prev) < 36e5*30 ? cur+1 : 1; prev = t; best = Math.max(best, cur); });
+  return best;
+}
+const BADGES = [
+  ["first","🎤","First rep", () => S.sessions.length >= 1],
+  ["r10","🔟","10 reps", () => S.sessions.length >= 10],
+  ["r50","💯","50 reps", () => S.sessions.length >= 50],
+  ["st3","🔥","3-day streak", () => maxStreak() >= 3],
+  ["st7","🌟","7-day streak", () => maxStreak() >= 7],
+  ["hot","⚡","No-notice answer", () => S.sessions.some(r => r.prep === 0 && r.spoken >= 20)],
+  ["long","⏱","2-minute talker", () => S.sessions.some(r => r.spoken >= 115)],
+  ["clean","✨","Zero fillers", () => S.sessions.some(r => r.fill === 0 && r.wpm)],
+  ["biz","💼","Business framing 4+", () => S.sessions.some(r => (r.r?.biz||0) >= 4)],
+  ["tamed","🧘","Nerves eased", () => S.sessions.some(r => r.nb && r.na && r.na < r.nb)],
+  ["warm","🚀","Warmed up", () => S.warmN >= 1],
+  ["zen","🌬","5 calm routines", () => S.calmN >= 5],
+  ["sweep","🏁","Challenge sweep", () => Object.values(S.ch).some(w => CHALLENGES.every(c => w[c[0]]))],
+  ["daily","✅","Full workout", () => S.dailyDone >= 1],
+  ["fw","🧭","All six frameworks", () => new Set(S.sessions.map(r => r.fw)).size >= Object.keys(FW).length],
+  ["lv4","🏆","Spot-ready level", () => levelOf(S.xp).n >= 4]
+];
+let pendingReward = null;
+function award(xp, why){
+  const before = levelOf(S.xp).n;
+  S.xp += xp;
+  const r = pendingReward ||= { xp: 0, why: [], badges: [], level: null };
+  r.xp += xp; if (why) r.why.push(why);
+  const after = levelOf(S.xp);
+  if (after.n > before) r.level = after;
+  BADGES.forEach(([id,e,name,test]) => { if (!S.badges[id] && test()){ S.badges[id] = Date.now(); r.badges.push(e+" "+name); } });
+  save();
+}
+function flashReward(){
+  const r = pendingReward; if (!r) return; pendingReward = null;
+  const msg = (r.level ? `Level ${r.level.n}: ${r.level.name}! ` : "") + (r.badges.length ? "New badge: " + r.badges.join(", ") : "");
+  toast(`+${r.xp} XP` + (msg ? " · " + msg : ""));
+  return r;
+}
+const TODAY = () => dayKey(Date.now());
+function dailyMark(k){
+  const d = S.daily[TODAY()] ||= {};
+  if (d[k]) return;
+  d[k] = true;
+  if (d.calm && d.drill && d.open && !d.bonus){ d.bonus = true; S.dailyDone++; award(20, "full daily workout"); }
+  save();
+}
+
 /* ---------- navigation ---------- */
 const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."] };
 function go(v){
@@ -581,6 +755,7 @@ function go(v){
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
   $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || (v==="warm" && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
+  document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
   if (v === "prog") renderProg();
   if (v === "drill") showDrill("setup");
@@ -596,14 +771,36 @@ function renderHome(){
   $("#s-week").textContent = S.sessions.filter(s => weekKey(s.t) === wk).length;
   $("#s-min").textContent = Math.round(S.sessions.reduce((a,s)=>a+(s.spoken||0),0)/60);
   const h = new Date().getHours();
-  $("#greet").textContent = (h<12?"Good morning":h<17?"Good afternoon":"Good evening") + ". Ready for a quick rep?";
+  $("#greet").textContent = (h<12?"Good morning":h<17?"Good afternoon":"Good evening") + (S.sessions.length ? ". Ready for today's rep?" : ". Let's start with one short rep.");
+  const L = levelOf(S.xp);
+  $("#lv-n").textContent = L.n; $("#lv-name").textContent = L.name;
+  $("#lv-next").textContent = L.hi ? `${S.xp} XP · ${L.hi - S.xp} more to “${L.next}”` : `${S.xp} XP · top level reached`;
+  $("#lv-arc").style.strokeDashoffset = 213.6 * (1 - Math.max(.02, L.pct));
+  renderWorkout();
   const done = S.ch[wk] || {};
   $("#challenges").innerHTML = CHALLENGES.map(([id,t]) => `<label class="chk"><input type="checkbox" data-c="${id}" ${done[id]?"checked":""}><span>${esc(t)}</span></label>`).join("")
     + `<p class="muted small" style="margin:8px 0 0">${Object.values(done).filter(Boolean).length} of ${CHALLENGES.length} this week. They reset every Monday.</p>`;
-  $$("#challenges input").forEach(i => i.onchange = () => { S.ch[wk] ||= {}; S.ch[wk][i.dataset.c] = i.checked; save(); renderHome(); if(i.checked) toast("Nice one. That counts."); });
+  $$("#challenges input").forEach(i => i.onchange = () => { S.ch[wk] ||= {}; S.ch[wk][i.dataset.c] = i.checked; save();
+    if (i.checked && !S.chx[wk+i.dataset.c]){ S.chx[wk+i.dataset.c] = 1; award(5, "challenge"); if (!flashReward()) toast("Nice one. That counts."); } renderHome(); });
   const o = OPENERS[(new Date().getDate()) % OPENERS.length];
   $("#tip").innerHTML = `<div class="prompt" style="font-size:18px">"${esc(o[0])}"</div><p class="muted small">${esc(o[1])}</p>`;
 }
+
+function renderWorkout(){
+  const d = S.daily[TODAY()] || {};
+  const o = OPENERS[(new Date().getDate()) % OPENERS.length];
+  const steps = [
+    ["calm", "Settle your body", "90-second breathing routine", "Start", "calm"],
+    ["drill", "One hot-seat rep", "60 seconds, any question", "Go", "drill"],
+    ["open", "Say today's opener out loud", `“${o[0]}”`, "I said it", null]
+  ];
+  const n = steps.filter(s => d[s[0]]).length;
+  $("#wk-bar").style.width = (n/3*100) + "%";
+  $("#wk-sub").textContent = n === 3 ? "Done for today. You've already spoken more than most people will before their first meeting. 🎉" : `${n} of 3 done. Do them before your first meeting and the nerves have less to grab on to.`;
+  $("#workout").innerHTML = steps.map((s,i) => `<div class="wk ${d[s[0]]?"done":""}"><div class="d">${d[s[0]]?"✓":i+1}</div><div class="tx"><b>${esc(s[1])}</b><small>${esc(s[2])}</small></div><button class="${d[s[0]]?"ghost":"primary"}" ${s[4]?`data-go="${s[4]}"`:`data-wk="${s[0]}"`}>${d[s[0]]?"Again":esc(s[3])}</button></div>`).join("");
+}
+$("#workout").addEventListener("click", e => { const b = e.target.closest("[data-wk]"); if (!b) return; const had = (S.daily[TODAY()]||{}).open; dailyMark("open"); if (!had) award(3, "opener"); if (!flashReward()) toast("Nice. Say it once more, slower."); renderHome(); });
+$("#tile-biz").onclick = () => { go("kit"); setTimeout(() => $("#biz-lens").scrollIntoView({ behavior: "smooth" }), 50); };
 
 /* ---------- drill ---------- */
 let nervBefore = null, nervAfter = null, ratings = {};
@@ -621,6 +818,12 @@ function setupDrill(){
   chips($("#stt-chips"), [["1","On"],["0","Off"]], P.stt?"1":"0", v => { P.stt = v==="1"; save(); });
   nervBefore = null;
   rateRow($("#nerv-before"), null, v => nervBefore = v);
+  renderQuick();
+  $("#set-box").ontoggle = renderQuick; $("#set-box").onclick = () => setTimeout(renderQuick, 0);
+}
+function renderQuick(){
+  const P = S.prefs; const dl = d => d >= 60 ? (d/60)+" min" : d+" s";
+  $("#quick").innerHTML = [P.cat==="mix"?"Mixed questions":CATS[P.cat], P.fw==="auto"?"Best-fit framework":FW[P.fw].name, P.prep?`${P.prep} s to think`:"No thinking time", `Talk ${dl(P.dur)}`, P.rec?"🎙 Recording":"Not recording"].map(t => `<span>${esc(t)}</span>`).join("");
 }
 
 const run = { active:false };
@@ -694,6 +897,7 @@ function tick(){
     const left = Math.max(0, Math.ceil(run.prep - el));
     const t = $("#run-timer"); t.textContent = left; t.classList.add("prep");
     $("#run-bar").style.width = Math.min(100, el/run.prep*100) + "%";
+    $("#run-ph").textContent = "Think"; $("#run-arc").style.stroke = "var(--muted)"; $("#run-arc").style.strokeDashoffset = 552.9 * (1 - Math.min(1, el/run.prep));
     $("#run-stop").textContent = "Start talking now";
     if (el >= run.prep) beginSpeaking();
     return;
@@ -702,6 +906,7 @@ function tick(){
   const left = Math.max(0, run.dur - el);
   t.textContent = left >= 60 ? Math.floor(left/60)+":"+String(Math.floor(left%60)).padStart(2,"0") : Math.ceil(left);
   $("#run-bar").style.width = Math.min(100, el/run.dur*100) + "%";
+  $("#run-ph").textContent = "Speak"; $("#run-arc").style.stroke = left <= 5 ? "var(--warn)" : "var(--accent)"; $("#run-arc").style.strokeDashoffset = 552.9 * Math.min(1, el/run.dur);
   const segs = FW[run.fw].segs; const i = Math.min(segs.length-1, Math.floor(el/run.dur*segs.length));
   $$("#run-segs div").forEach((d,k) => d.classList.toggle("now", k===i));
   $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
@@ -762,12 +967,14 @@ function saveRep(toProgress){
   const id = Date.now().toString(36);
   const rep = { id, t: Date.now(), prompt: run.prompt[2], cat: run.prompt[0], fw: run.fw, dur: run.dur, spoken: Math.round(run.spoken),
     nb: nervBefore, na: nervAfter, r: { ...ratings }, note: $("#rev-note").value.trim(), audio: !!run.blob,
-    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null };
+    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep };
   if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
   S.sessions.push(rep); save();
+  if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep"); }
   if (run.blob) DB.put(id, run.blob);
   run.blob = null;
-  if (toProgress){ toast(streak() > 1 ? `Saved. ${streak()}-day streak!` : "Saved. Well done."); go("prog"); }
+  if (toProgress){ const r = pendingReward; go("prog"); showReward(r); }
+  else flashReward();
 }
 
 /* ---------- warm up ---------- */
@@ -798,7 +1005,7 @@ $("#w-say").onclick = async () => {
       $("#w-audio").insertAdjacentHTML("beforeend", `<p class="q">Rep ${warmRep}</p><audio controls src="${url}"></audio>`);
       $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>${n===1?"Normal pace":n===2?"Slower, pause after the headline":"Like you already believe it"}</div></div>`).join("");
       warmRep++;
-      if (warmRep > 3){ $("#w-say").innerHTML = "Done. You're warmed up 💪"; $("#w-say").disabled = true; toast("Warmed up. Go get them."); }
+      if (warmRep > 3){ $("#w-say").innerHTML = "Done. You're warmed up 💪"; $("#w-say").disabled = true; S.warmN++; award(15, "warm-up"); if (!flashReward()) toast("Warmed up. Go get them."); }
       else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
     };
     wRec.start(); $("#w-say").innerHTML = `<span class="rec"></span>Recording… tap to stop`;
@@ -806,7 +1013,7 @@ $("#w-say").onclick = async () => {
     // No microphone: still count the rep.
     $("#w-reps").innerHTML = [1,2,3].map(n => `<div class="step ${n<=warmRep?"done":""}"><div class="n">${n<=warmRep?"✓":n}</div><div>Rep ${n}</div></div>`).join("");
     warmRep++; toast("No microphone, but say it out loud anyway");
-    if (warmRep > 3){ $("#w-say").textContent = "Done. You're warmed up 💪"; $("#w-say").disabled = true; }
+    if (warmRep > 3){ $("#w-say").textContent = "Done. You're warmed up 💪"; $("#w-say").disabled = true; S.warmN++; award(15, "warm-up"); flashReward(); }
     else $("#w-say").innerHTML = `🎙 Say it (rep <span id="w-n">${warmRep}</span> of 3)`;
   }
 };
@@ -870,14 +1077,14 @@ $("#calm-go").onclick = () => {
   const line = (S.warm.head || "").trim();
   CALM[4][1] = line ? `Say out loud: "${line}"` : CALM[4][1];
   still(4, "Say it"); still(5, "You're ready");
-  calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach(s => s.classList.add("done")); $("#breath-t").textContent = "Done 💪"; $("#calm-hint").textContent = "You're ready. Lead with your headline."; $("#calm-go").textContent = "Start again"; calmOn = false; }, at));
+  calmT.push(setTimeout(() => { $$("#calm-steps .step").forEach(s => s.classList.add("done")); $("#breath-t").textContent = "Done 💪"; $("#calm-hint").textContent = "You're ready. Lead with your headline."; $("#calm-go").textContent = "Start again"; calmOn = false; S.calmN++; dailyMark("calm"); award(5, "calm routine"); flashReward(); }, at));
 };
 $("#calm-box").onclick = () => {
   if (calmOn){ clearCalm(); return; }
   clearCalm(); calmOn = true; $("#calm-box").textContent = "Stop";
   $("#calm-hint").textContent = "In 4, hold 4, out 4, hold 4. Four rounds.";
   const end = boxCycle(0, 4);
-  calmT.push(setTimeout(() => { clearCalm(); $("#breath-t").textContent = "Done"; }, end));
+  calmT.push(setTimeout(() => { clearCalm(); $("#breath-t").textContent = "Done"; S.calmN++; dailyMark("calm"); award(5, "box breathing"); flashReward(); }, end));
 };
 
 /* ---------- progress ---------- */
@@ -887,8 +1094,23 @@ function spark(el, vals, lo, hi, invert){
   el.innerHTML = `<polyline fill="none" stroke="${invert?"var(--good)":"var(--accent)"}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>` + pts.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${invert?"var(--good)":"var(--accent)"}"/>`).join("");
 }
 function repScore(s){ const v = Object.values(s.r||{}).filter(Number.isFinite); return v.length ? avg(v) : null; }
+function showReward(r){
+  pendingReward = null;
+  const st = streak();
+  if (!r){ $("#reward").innerHTML = ""; toast(st > 1 ? `Saved. ${st}-day streak!` : "Saved. Well done."); return; }
+  $("#reward").innerHTML = `<div class="reward pop"><div class="small" style="opacity:.85">That's a rep${st>1?` · 🔥 ${st}-day streak`:""}</div><b>+${r.xp} XP</b>${r.level?`<div class="nb">🎉 Level ${r.level.n}: <b style="display:inline;font-size:16px">${esc(r.level.name)}</b></div>`:""}${r.badges.length?`<div class="nb">New badge${r.badges.length>1?"s":""}: ${esc(r.badges.join(" · "))}</div>`:""}</div>`;
+  setTimeout(() => { const el = $("#reward"); if (el) el.innerHTML = ""; }, 12000);
+}
 function renderProg(){
   const ss = S.sessions; const last = ss.slice(-20);
+  const L = levelOf(S.xp);
+  $("#pl-name").textContent = `Level ${L.n} · ${L.name}`;
+  $("#pl-next").textContent = L.hi ? `${L.hi - S.xp} XP to “${L.next}”` : "Top level. Keep the streak going.";
+  $("#pl-xp").textContent = S.xp + " XP";
+  $("#pl-bar").style.width = Math.round(L.pct*100) + "%";
+  $("#pl-levels").innerHTML = LEVELS.map((l,i) => `<li class="${i+1===L.n?"on":i+1<L.n?"done":""}"><span class="n">${i+1<L.n?"✓":i+1}</span>${esc(l[1])} <span class="muted small" style="margin-left:auto">${l[0]} XP</span></li>`).join("");
+  $("#bd-count").textContent = `${Object.keys(S.badges).length} of ${BADGES.length}`;
+  $("#badges").innerHTML = BADGES.map(([id,e,name]) => `<div class="bdg ${S.badges[id]?"on":""}"><span class="e">${e}</span>${esc(name)}</div>`).join("");
   $("#p-total").textContent = ss.length;
   const pairs = ss.filter(s => s.nb && s.na);
   $("#p-calm").textContent = pairs.length ? Math.round(pairs.filter(s => s.na < s.nb).length / pairs.length * 100) + "%" : "–";
@@ -934,6 +1156,7 @@ $("#d-clear").onclick = function(){
 };
 
 /* ---------- start ---------- */
+BADGES.forEach(([id,,,test]) => { if (!S.badges[id] && test()) S.badges[id] = Date.now(); }); save();
 const start = (location.hash || "").slice(1);
 go(TITLES[start] ? start : "home");
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
