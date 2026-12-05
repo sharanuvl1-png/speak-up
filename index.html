@@ -175,6 +175,10 @@ button.primary{background:linear-gradient(135deg,#f08a3e,#d9662a);box-shadow:0 4
 .nk-week .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
 .nk-week.now .n{background:var(--accent);color:var(--accent-ink)} .nk-week.past .n{background:var(--good);color:#fff}
 .nk-week b{display:block} .nk-week small{color:var(--muted);font-size:13px}
+.vid{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.vid:first-child{border-top:0} .vid .pl{flex:0 0 40px;height:40px;border-radius:10px;background:#e0322b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px}
+.vid b{display:block;font-size:15px;line-height:1.3} .vid small{color:var(--muted);font-size:12px}
+.wl{display:inline-block;margin-top:4px;font-size:13px;color:var(--accent);text-decoration:none;font-weight:600}
 .cue.hit{color:var(--warn);font-weight:700;font-size:17px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .quick span{font-size:13px;background:var(--soft);padding:5px 10px;border-radius:999px}
@@ -365,6 +369,10 @@ details.set > summary::-webkit-details-marker{display:none}
     <div id="fw-list"></div>
   </div>
   <div class="card">
+    <h2><span class="ico o">▶️</span>Watch</h2>
+    <div class="vids" data-sec="kit"></div>
+  </div>
+  <div class="card">
     <h2><span class="ico g">💬</span>First-10-seconds lines</h2>
     <p class="muted small">Starters you can say on autopilot while your brain catches up.</p>
     <ul class="list" id="openers"></ul>
@@ -415,6 +423,10 @@ details.set > summary::-webkit-details-marker{display:none}
     <ol id="spot" style="padding-left:20px;margin:6px 0"></ol>
   </div>
   <div class="card">
+    <h2><span class="ico o">▶️</span>Watch</h2>
+    <div class="vids" data-sec="calm"></div>
+  </div>
+  <div class="card">
     <h2><span class="ico v">💭</span>Reframes that help</h2>
     <ul class="list" id="reframes"></ul>
   </div>
@@ -432,6 +444,11 @@ details.set > summary::-webkit-details-marker{display:none}
     <div id="nk-plan"></div>
     <button class="primary big" id="nk-today" style="margin-top:8px">Start today's drill</button>
     <p class="muted small" id="nk-today-note" style="margin:6px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">▶️</span>Watch and learn</h2>
+    <p class="muted small">Short videos for each skill. Watch one, then do the drill.</p>
+    <div id="nk-vids"></div>
   </div>
   <div class="card">
     <h2><span class="ico v">🎯</span>Drills</h2>
@@ -688,6 +705,25 @@ const NK_DRILLS = [
   ["spot", "Put on the spot", "No thinking time. A tough question, 45 seconds, straight in.", { cat:"press", prep:0, dur:45 }],
   ["intr", "Interrupted", "Tough question, and you get interrupted halfway. Stay calm, restate the headline.", { cat:"press", prep:0, dur:60, interrupt:true }]
 ];
+// YouTube links checked 5 Dec 2026. yt() builds a YouTube search link.
+const yt = q => "https://www.youtube.com/results?search_query=" + encodeURIComponent(q);
+const VIDEOS = {
+  nikhil: ["Nikhil Kamath: the clip you liked", "NikhilCuts · YouTube Short", "https://www.youtube.com/shorts/Zc16R-oT1Xo"],
+  wtf: ["WTF is with Nikhil Kamath (full episodes)", "Listen to his pace and pauses for 10 minutes", yt("WTF is with Nikhil Kamath podcast full episode")],
+  treasure: ["How to speak so that people want to listen", "Julian Treasure · TED · voice, pace, silence", "https://www.youtube.com/watch?v=eIho2S0ZahI"],
+  abrahams: ["Think fast, talk smart", "Matt Abrahams · Stanford GSB · speaking on the spot", "https://www.youtube.com/watch?v=HAnw168huqA"],
+  sinek: ["Start with why", "Simon Sinek · TEDx · the business why first", "https://www.youtube.com/watch?v=u4ZoJKF_VuA"],
+  stress: ["How to make stress your friend", "Kelly McGonigal · TED · pressure as fuel", "https://www.youtube.com/watch?v=RcGyVTAoXEU"],
+  cuddy: ["Your body language may shape who you are", "Amy Cuddy · TED · calm, open posture", "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"],
+  fillers: ["How to stop saying um and uh", "YouTube search · pick a short one", yt("how to stop saying um and uh filler words")],
+  concise: ["Speaking concisely", "YouTube search · short, clear sentences", yt("how to speak concisely and clearly")],
+  impromptu: ["Answering tough questions on the spot", "YouTube search · executive Q&A", yt("how to answer tough questions on the spot executive")]
+};
+const VSEC = { style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
+const vidHTML = k => { const v = VIDEOS[k]; return `<a class="vid" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
+document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join(""));
+const NK_WEEK_VID = [["treasure","fillers"],["concise","abrahams"],["sinek"],["stress","impromptu"]];
+const NK_DRILL_VID = { pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
 const NK_WEEKS = [
   ["The pause", "Silence is your friend. Kill the fillers.", ["pause","pause","short"]],
   ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","short","pause"]],
@@ -1199,11 +1235,12 @@ function nkStart(key){
 function renderStyle(){
   const w = nkWeek(); const cur = Math.min(w.n, 4);
   $("#nk-wk-sub").textContent = w.started ? (w.n > 4 ? "You've finished the 4 weeks. Keep going with a mixed drill each day." : `Week ${w.n}, day ${w.day}. One drill a day, about 10 minutes with the review.`) : "Starts the day you do your first drill. One drill a day, about 10 minutes.";
-  $("#nk-plan").innerHTML = NK_WEEKS.map((x,i) => `<div class="nk-week ${i+1===cur && w.n<=4 ? "now" : (i+1<w.n ? "past" : "")}"><div class="n">${i+1<w.n?"✓":i+1}</div><div><b>Week ${i+1}: ${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join("");
+  $("#nk-plan").innerHTML = NK_WEEKS.map((x,i) => `<div class="nk-week ${i+1===cur && w.n<=4 ? "now" : (i+1<w.n ? "past" : "")}"><div class="n">${i+1<w.n?"✓":i+1}</div><div><b>Week ${i+1}: ${esc(x[0])}</b><small>${esc(x[1])}</small><div>${NK_WEEK_VID[i].map(k => `<a class="wl" href="${esc(VIDEOS[k][2])}" target="_blank" rel="noopener">▶ ${esc(VIDEOS[k][0])}</a>`).join("<br>")}</div></div></div>`).join("");
+  $("#nk-vids").innerHTML = VSEC.style.map(vidHTML).join("");
   const tk = nkTodayKey(); const td = NK_DRILLS.find(x => x[0] === tk);
   $("#nk-today").textContent = (nkDoneToday() ? "Do another: " : "Today: ") + td[1];
   $("#nk-today-note").textContent = nkDoneToday() ? "Today's drill is done ✓. Extra reps still earn XP." : td[2];
-  $("#nk-drills").innerHTML = NK_DRILLS.map(d => `<div class="wk"><div class="d">${d[0]==="spot"||d[0]==="intr"?"⚡":"🎙"}</div><div class="tx"><b>${esc(d[1])}</b><small>${esc(d[2])}</small></div><button class="primary" data-nk="${d[0]}">Go</button></div>`).join("");
+  $("#nk-drills").innerHTML = NK_DRILLS.map(d => `<div class="wk"><div class="d">${d[0]==="spot"||d[0]==="intr"?"⚡":"🎙"}</div><div class="tx"><b>${esc(d[1])}</b><small>${esc(d[2])}</small><a class="wl" href="${esc(VIDEOS[NK_DRILL_VID[d[0]]][2])}" target="_blank" rel="noopener">▶ Watch first</a></div><button class="primary" data-nk="${d[0]}">Go</button></div>`).join("");
   const reps = S.sessions.filter(r => r.nk).slice(-6).reverse();
   $("#nk-hist").innerHTML = reps.length ? reps.map(r => { const d = NK_DRILLS.find(x => x[0] === r.nk); return `<li><b>${esc(d ? d[1] : r.nk)}</b> <span class="muted small">· ${new Date(r.t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><div class="muted small">${r.wpm ? r.wpm + " words/min" : "No transcript"}${r.fill != null && r.wpm ? " · " + r.fill + " fillers" : ""} · ${r.spoken} s</div></li>`; }).join("") : `<li class="muted small">No drills yet. Your pace and filler count will show here.</li>`;
 }
