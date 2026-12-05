@@ -169,6 +169,13 @@ button.primary{background:linear-gradient(135deg,#f08a3e,#d9662a);box-shadow:0 4
 .tring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .tring .timer{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;font-size:52px}
 .tring .timer small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.8px;text-transform:uppercase}
+.nk-hero{background:linear-gradient(135deg,#1d2a35,#12324a);color:#fff;border-radius:18px;padding:16px;margin:0 0 12px}
+.nk-hero h2{margin:0 0 4px;font-size:18px;color:#fff} .nk-hero p{margin:0;opacity:.85;font-size:14px}
+.nk-week{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)} .nk-week:first-of-type{border-top:0}
+.nk-week .n{flex:0 0 30px;height:30px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+.nk-week.now .n{background:var(--accent);color:var(--accent-ink)} .nk-week.past .n{background:var(--good);color:#fff}
+.nk-week b{display:block} .nk-week small{color:var(--muted);font-size:13px}
+.cue.hit{color:var(--warn);font-weight:700;font-size:17px}
 .quick{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
 .quick span{font-size:13px;background:var(--soft);padding:5px 10px;border-radius:999px}
 details.set{border:0;padding:0}
@@ -220,6 +227,12 @@ details.set > summary::-webkit-details-marker{display:none}
     <p class="muted small" id="wk-sub">Three small steps. Do them before your first meeting and the nerves have less to grab on to.</p>
     <div class="pbar"><i id="wk-bar" style="width:0"></i></div>
     <div id="workout"></div>
+  </div>
+
+  <div class="card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">🎙</span>Speak like Nikhil</h2>
+    <p class="muted small" id="nk-home">Calm, slow, short sentences, and steady under pressure. A 4-week plan, 10 minutes a day.</p>
+    <button class="primary big" data-go="style" style="margin-top:6px">Open today's drill</button>
   </div>
 
   <div class="tiles">
@@ -407,6 +420,44 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 </section>
 
+<!-- SPEAK LIKE NIKHIL -->
+<section class="view" id="v-style">
+  <div class="nk-hero">
+    <h2>Calm voice, sharp thinking</h2>
+    <p>Speak slowly, pause without fear, say it in short plain sentences, and stay steady when you're put on the spot.</p>
+  </div>
+  <div class="card">
+    <h2><span class="ico o">📅</span>Your 4-week plan</h2>
+    <p class="muted small" id="nk-wk-sub"></p>
+    <div id="nk-plan"></div>
+    <button class="primary big" id="nk-today" style="margin-top:8px">Start today's drill</button>
+    <p class="muted small" id="nk-today-note" style="margin:6px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">🎯</span>Drills</h2>
+    <div id="nk-drills"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">⚡</span>Under pressure</h2>
+    <p class="muted small">When you're put on the spot, run this in your head.</p>
+    <ol id="nk-press" style="padding-left:20px;margin:6px 0"></ol>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🧘</span>The four habits</h2>
+    <ul class="list" id="nk-habits"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico g">💬</span>Calm, honest phrases</h2>
+    <p class="muted small">Firm but open. Use them instead of fillers.</p>
+    <ul class="list" id="nk-phrases"></ul>
+  </div>
+  <div class="card">
+    <h2><span class="ico b">📈</span>Your voice check</h2>
+    <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
+    <ul class="list" id="nk-hist"></ul>
+  </div>
+</section>
+
 <!-- PROGRESS -->
 <section class="view" id="v-prog">
   <div id="reward"></div>
@@ -507,7 +558,13 @@ const FW = {
     ["Support 1", "First reason or proof."],
     ["Support 2", "Second reason or proof."],
     ["Ask", "What you need from them."]],
-    when: "Senior audiences who want the answer in 10 seconds." }
+    when: "Senior audiences who want the answer in 10 seconds." },
+  calm: { name: "Calm view", tag: "Pause · View · Reason · Example", segs: [
+    ["Pause", "Breathe out. Let the silence sit. Then one short sentence."],
+    ["View", "\"I think…\" Your answer, plainly, in under 12 words."],
+    ["Reason", "One reason. \"Because…\" Then stop."],
+    ["Example", "One real story or number. Land it with a calm, falling voice."]],
+    when: "Speaking calmly and simply, Nikhil-style. Any question." }
 };
 
 const CATS = {
@@ -515,7 +572,9 @@ const CATS = {
   exec: "Exec hot seat",
   lead: "Leadership",
   speak: "Speak up in meetings",
-  any: "Everyday impromptu"
+  any: "Everyday impromptu",
+  style: "Calm & curious",
+  press: "Pressure round"
 };
 const PROMPTS = [
   // business leader
@@ -566,7 +625,74 @@ const PROMPTS = [
   ["any","prep","What's the best piece of advice you've received?"],
   ["any","scr","Tell a short story about a customer you'll never forget."],
   ["any","prep","Is remote work better for support teams? Pick a side."],
-  ["any","bluf","Explain what your team does to someone outside the company."]
+  ["any","bluf","Explain what your team does to someone outside the company."],
+  // calm & curious (reflective, podcast-style)
+  ["style","calm","What do you believe about work that most people disagree with?"],
+  ["style","calm","What's something you changed your mind about in the last year?"],
+  ["style","calm","If you were starting your career again, what would you do differently?"],
+  ["style","calm","What do you think most leaders get wrong about customers?"],
+  ["style","calm","What's a mistake you made that taught you the most?"],
+  ["style","calm","Why do some support teams become great and others don't?"],
+  ["style","calm","Where do you think customer support will be in five years?"],
+  ["style","calm","What does a good day at work look like for you?"],
+  ["style","calm","What's one thing you'd tell someone new to managing people?"],
+  ["style","calm","Is AI good or bad for support jobs? Take a side."],
+  // pressure round
+  ["press","bluf","\"You've got 30 seconds. Why should we keep funding your team?\""],
+  ["press","bluf","\"Your numbers look worse than last quarter. Explain.\""],
+  ["press","prep","\"I don't agree with you. Convince me.\""],
+  ["press","bluf","\"What's the one thing you'd cut tomorrow?\""],
+  ["press","wsn","\"A customer just posted about us on social media. What's happening?\""],
+  ["press","prep","\"Why hasn't this been fixed already?\""],
+  ["press","bluf","\"If you had to lose 20% of your team, how would you do it?\""],
+  ["press","prep","\"You're a great people leader, but are you a business leader?\""],
+  ["press","bluf","\"The CEO is here. Give us your area in one sentence.\""],
+  ["press","scr","\"We're behind plan. What's your part in that?\""]
+];
+const INTERRUPTS = [
+  "Interruption: \"Sorry, can you get to the point?\"",
+  "Interruption: \"What's the number?\"",
+  "Interruption: \"I'm not sure I buy that. Why?\"",
+  "Interruption: \"So what do you need from us?\"",
+  "Interruption: \"We're short on time. Bottom line?\"",
+  "Interruption: \"How does that help revenue?\""
+];
+const NK_HABITS = [
+  ["Slow and quiet", "Talk like you're explaining something to one friend. Lower volume, slower pace. Calm sounds confident."],
+  ["Pause first", "Breathe out and count two before you answer. A pause looks thoughtful, not nervous."],
+  ["Short, plain sentences", "One idea per sentence, under 12 words, no jargon. Let your voice drop at the end."],
+  ["Honest and curious", "Say \"I don't know\" when you don't. Ask \"Why do you think that is?\" Honesty earns trust fast."]
+];
+const NK_PHRASES = [
+  ["\"I think…\" / \"My sense is…\"", "Leads with a view, without sounding arrogant."],
+  ["\"I could be wrong, but…\"", "Open, and still takes a position."],
+  ["\"That's a good question. Let me think for a second.\"", "Buys time under pressure, calmly."],
+  ["\"I don't know. Here's how I'd find out.\"", "Honest, and still useful."],
+  ["\"Why do you think that is?\"", "Turns the question back to get to the real issue."],
+  ["\"The simple answer is…\"", "Forces a short, plain sentence."],
+  ["\"Fair point. Here's where I'd push back.\"", "Disagrees without heat."]
+];
+const NK_PRESS = [
+  "Feel the pressure, don't fight it. Breathe out slowly once.",
+  "Say a buy-time line: \"Good question. Let me think about that for a second.\"",
+  "Pause for two full seconds. Silence is fine.",
+  "Give one sentence: your view. \"I think…\"",
+  "One reason or one number. Then stop talking.",
+  "If interrupted, don't rush. \"Fair. The short answer is…\" and give the headline again."
+];
+// [key, title, how, opts]
+const NK_DRILLS = [
+  ["pause", "Pause first", "Breathe out, 3-second silent pause, then a calm 60-second answer.", { cat:"style", fw:"calm", prep:3, dur:60 }],
+  ["short", "Short sentences", "60 seconds. Every sentence under 12 words. Voice drops at the end.", { cat:"style", fw:"calm", prep:5, dur:60 }],
+  ["biz", "Business so-what", "90 seconds on a business question, in the calm-view frame.", { cat:"biz", fw:"calm", prep:5, dur:90 }],
+  ["spot", "Put on the spot", "No thinking time. A tough question, 45 seconds, straight in.", { cat:"press", prep:0, dur:45 }],
+  ["intr", "Interrupted", "Tough question, and you get interrupted halfway. Stay calm, restate the headline.", { cat:"press", prep:0, dur:60, interrupt:true }]
+];
+const NK_WEEKS = [
+  ["The pause", "Silence is your friend. Kill the fillers.", ["pause","pause","short"]],
+  ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","short","pause"]],
+  ["Business so-what", "Link every answer to customers, cost or revenue.", ["biz","biz","short"]],
+  ["Pressure", "Surprise questions and interruptions.", ["spot","intr","spot"]]
 ];
 
 const OPENERS = [
@@ -652,7 +778,7 @@ let S;
 function load(){
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
   S.sessions ||= []; S.ch ||= {}; S.prefs ||= { cat: "biz", fw: "auto", prep: 10, dur: 60, rec: true, stt: false }; S.warm ||= {};
-  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.warmN ||= 0; S.dailyDone ||= 0;
+  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.nk ||= { start: null, days: {} }; S.nk.days ||= {}; S.warmN ||= 0; S.dailyDone ||= 0;
   if (typeof S.xp !== "number") S.xp = S.sessions.reduce((a,r) => a + repXP(r), 0);
 }
 function repXP(r){ return (r.spoken >= 3 ? 10 + Math.floor((r.spoken||0)/10) : 0) + (r.prep === 0 && r.spoken >= 3 ? 5 : 0); }
@@ -725,7 +851,7 @@ const BADGES = [
   ["zen","🌬","5 calm routines", () => S.calmN >= 5],
   ["sweep","🏁","Challenge sweep", () => Object.values(S.ch).some(w => CHALLENGES.every(c => w[c[0]]))],
   ["daily","✅","Full workout", () => S.dailyDone >= 1],
-  ["fw","🧭","All six frameworks", () => new Set(S.sessions.map(r => r.fw)).size >= Object.keys(FW).length],
+  ["fw","🧭","All six frameworks", () => new Set(S.sessions.map(r => r.fw).filter(f => f !== "calm")).size >= Object.keys(FW).length - 1],
   ["lv4","🏆","Spot-ready level", () => levelOf(S.xp).n >= 4]
 ];
 let pendingReward = null;
@@ -755,16 +881,17 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || (v==="warm" && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
   if (v === "prog") renderProg();
-  if (v === "drill") showDrill("setup");
+  if (v === "drill" && !go.keepRun) showDrill("setup");
+  if (v === "style") renderStyle();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
@@ -789,6 +916,7 @@ function renderHome(){
   $$("#challenges input").forEach(i => i.onchange = () => { S.ch[wk] ||= {}; S.ch[wk][i.dataset.c] = i.checked; save();
     if (i.checked && !S.chx[wk+i.dataset.c]){ S.chx[wk+i.dataset.c] = 1; award(5, "challenge"); if (!flashReward()) toast("Nice one. That counts."); } renderHome(); });
   const o = OPENERS[(new Date().getDate()) % OPENERS.length];
+  const w = nkWeek(); $("#nk-home").textContent = w.started ? `Week ${Math.min(w.n,4)}${w.n>4?"+":""}: ${NK_WEEKS[Math.min(w.n,4)-1][0]}. ${nkDoneToday() ? "Today's drill is done ✓" : "Today's drill is waiting."}` : "Calm, slow, short sentences, and steady under pressure. A 4-week plan, 10 minutes a day.";
   $("#tip").innerHTML = `<div class="prompt" style="font-size:18px">"${esc(o[0])}"</div><p class="muted small">${esc(o[1])}</p>`;
 }
 
@@ -833,36 +961,37 @@ function renderQuick(){
 }
 
 const run = { active:false };
-function choosePrompt(exclude){
-  const cat = S.prefs.cat;
+function choosePrompt(exclude, catIn){
+  const cat = catIn || S.prefs.cat;
   let pool = PROMPTS.filter(p => cat==="mix" || p[0]===cat);
   // Prefer questions not done recently.
   const recent = new Set(S.sessions.slice(-15).map(s => s.prompt));
   const fresh = pool.filter(p => !recent.has(p[2]) && p[2]!==exclude);
   return pick(fresh.length ? fresh : pool.filter(p => p[2]!==exclude).length ? pool.filter(p => p[2]!==exclude) : pool);
 }
-function startRun(prompt){
-  const P = S.prefs;
-  const p = prompt || choosePrompt();
-  const fwKey = P.fw === "auto" ? p[1] : P.fw;
-  Object.assign(run, { active:true, prompt:p, fw:fwKey, dur:P.dur, prep:P.prep, phase:"prep", t0:0, chunks:[], blob:null, transcript:"", spoken:0, stream:null, rec:null, stt:null });
+function startRun(prompt, opts){
+  const P = S.prefs; const o = opts || {};
+  const p = prompt || choosePrompt(null, o.cat);
+  const fwKey = o.fw || (o.cat ? p[1] : (P.fw === "auto" ? p[1] : P.fw));
+  Object.assign(run, { active:true, opts:o, recOn:!!(o.cat ? true : P.rec), sttOn: o.cat ? true : P.stt, hit:false, prompt:p, fw:fwKey, dur:o.dur ?? P.dur, prep:o.prep ?? P.prep, phase:"prep", t0:0, chunks:[], blob:null, transcript:"", spoken:0, stream:null, rec:null, stt:null });
   $("#run-cat").textContent = CATS[p[0]]; $("#run-fw").textContent = FW[fwKey].name;
   $("#run-prompt").textContent = p[2];
   $("#run-segs").innerHTML = FW[fwKey].segs.map(s => `<div><b>${esc(s[0])}</b></div>`).join("");
   $("#run-live").classList.add("hide"); $("#run-live").textContent = "";
   showDrill("run");
   $("#run-stop").textContent = "I'm done";
-  if (P.rec || P.stt) prepMic().then(tick0); else tick0();
+  $("#run-cue").classList.remove("hit");
+  if (run.recOn || run.sttOn) prepMic().then(tick0); else tick0();
 }
 async function prepMic(){
-  if (!S.prefs.rec) return;
+  if (!run.recOn) return;
   try {
     run.stream = await navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true } });
   } catch(e){ run.stream = null; $("#run-status").textContent = "Microphone not allowed, so this rep won't be recorded. You can still practise."; }
 }
 function tick0(){
   run.t0 = performance.now();
-  if (run.prep > 0) { run.phase = "prep"; $("#run-cue").textContent = "Think: what's your headline? Which frame? " + FW[run.fw].tag; }
+  if (run.prep > 0) { run.phase = "prep"; $("#run-cue").textContent = run.opts.cat ? "Breathe out slowly. Stay silent. Let the pause sit." : "Think: what's your headline? Which frame? " + FW[run.fw].tag; }
   else beginSpeaking();
   clearInterval(run.iv); run.iv = setInterval(tick, 200); tick();
 }
@@ -877,8 +1006,8 @@ function beginSpeaking(){
       run.rec.start(1000);
       $("#run-status").innerHTML = `<span class="rec"></span>Recording on this phone only`;
     } catch(e){ $("#run-status").textContent = "Recording isn't available here. Keep going anyway."; }
-  } else if (!S.prefs.rec) $("#run-status").textContent = "Not recording. Speak out loud anyway, it's what builds the habit.";
-  if (S.prefs.stt) startSTT();
+  } else if (!run.recOn) $("#run-status").textContent = "Not recording. Speak out loud anyway, it's what builds the habit.";
+  if (run.sttOn) startSTT();
 }
 function startSTT(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -915,7 +1044,10 @@ function tick(){
   $("#run-ph").textContent = "Speak"; $("#run-arc").style.stroke = left <= 5 ? "var(--warn)" : "var(--accent)"; $("#run-arc").style.strokeDashoffset = 552.9 * Math.min(1, el/run.dur);
   const segs = FW[run.fw].segs; const i = Math.min(segs.length-1, Math.floor(el/run.dur*segs.length));
   $$("#run-segs div").forEach((d,k) => d.classList.toggle("now", k===i));
-  $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
+  if (run.opts.interrupt && el >= run.dur*0.45){
+    if (!run.hit){ run.hit = pick(INTERRUPTS); if (navigator.vibrate) try { navigator.vibrate([200,80,200]); } catch {} }
+    $("#run-cue").classList.add("hit"); $("#run-cue").textContent = run.hit + " Breathe. \"Fair. The short answer is…\"";
+  } else $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
   run.spoken = el;
   if (el >= run.dur) stopRun();
 }
@@ -937,7 +1069,7 @@ function stopRun(silent){
 }
 $("#go-drill").onclick = () => startRun();
 $("#run-stop").onclick = () => { if (run.phase === "prep") { beginSpeaking(); return; } stopRun(); };
-$("#run-new").onclick = () => { const old = run.prompt && run.prompt[2]; stopRun(true); startRun(choosePrompt(old)); };
+$("#run-new").onclick = () => { const old = run.prompt && run.prompt[2]; stopRun(true); startRun(choosePrompt(old, run.opts.cat), run.opts); };
 
 function analyse(text, secs){
   const words = (text.toLowerCase().match(/[a-z']+/g) || []);
@@ -958,7 +1090,7 @@ function review(){
   if (run.transcript.trim()){
     const a = analyse(run.transcript, run.spoken); run.analysis = a;
     const top = Object.entries(a.hits).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([w,n])=>`"${w}" ×${n}`).join(", ");
-    kpi.innerHTML = `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>170?"A bit fast; try a pause after each point.":a.wpm<110?"Slow and steady. Fine for big points.":"Good conversational pace.") : ""}</div><div><b>${a.fill} filler words</b>${top || "Clean."}</div>`;
+    kpi.innerHTML = run.opts?.nk ? `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>155?"Faster than the calm zone. Slow down and pause.":a.wpm<110?"Very slow. Calm, but keep it flowing.":"In the calm zone (110 to 155). 👌") : ""}</div><div><b>${a.fill} filler words</b>${top ? top + ". Replace them with a pause." : "Clean. That's the style."}</div>` : `<div><b>${a.wpm ?? "–"} words/min</b>${a.wpm ? (a.wpm>170?"A bit fast; try a pause after each point.":a.wpm<110?"Slow and steady. Fine for big points.":"Good conversational pace.") : ""}</div><div><b>${a.fill} filler words</b>${top || "Clean."}</div>`;
     kpi.classList.remove("hide");
     $("#rev-transcript").innerHTML = `<details><summary>What you said (rough transcript)</summary><p class="small">${esc(run.transcript)}</p></details>`;
   } else { run.analysis = null; kpi.classList.add("hide"); $("#rev-transcript").innerHTML = ""; }
@@ -967,16 +1099,17 @@ function review(){
   rateRow($("#nerv-after"), null, v => nervAfter = v);
   $("#rev-note").value = "";
 }
-$("#rev-again").onclick = () => { const p = run.prompt; saveRep(false); startRun(p); };
+$("#rev-again").onclick = () => { const p = run.prompt; saveRep(false); startRun(p, run.opts); };
 $("#rev-save").onclick = () => { saveRep(true); };
 function saveRep(toProgress){
   const id = Date.now().toString(36);
   const rep = { id, t: Date.now(), prompt: run.prompt[2], cat: run.prompt[0], fw: run.fw, dur: run.dur, spoken: Math.round(run.spoken),
     nb: nervBefore, na: nervAfter, r: { ...ratings }, note: $("#rev-note").value.trim(), audio: !!run.blob,
-    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep };
+    wpm: run.analysis?.wpm ?? null, fill: run.analysis?.fill ?? null, prep: run.prep, nk: run.opts?.nk || null };
   if (run.spoken < 3 && !Object.keys(ratings).length){ if (toProgress) go("home"); return; }
   S.sessions.push(rep); save();
-  if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep"); }
+  if (run.spoken >= 3){ dailyMark("drill"); award(repXP(rep), "hot-seat rep");
+    if (rep.nk && !(S.nk.days[TODAY()])){ S.nk.days[TODAY()] = rep.nk; award(5, "Nikhil-style drill"); } }
   if (run.blob) DB.put(id, run.blob);
   run.blob = null;
   if (toProgress){ const r = pendingReward; go("prog"); showReward(r); }
@@ -1048,6 +1181,37 @@ $("#t-practice").onclick = () => {
   ["topic","head","why","ask","add"].forEach(k => $("#w-"+k).value = S.warm[k] || "");
   go("warm"); $("#w-build").click();
 };
+
+/* ---------- speak like Nikhil ---------- */
+function nkWeek(){
+  if (!S.nk.start) return { started:false, n:1, day:1 };
+  const d = Math.floor((new Date(TODAY()+"T12:00") - new Date(S.nk.start+"T12:00")) / 864e5);
+  return { started:true, n: Math.floor(d/7)+1, day: d%7+1 };
+}
+function nkDoneToday(){ return !!S.nk.days[TODAY()]; }
+function nkTodayKey(){ const w = nkWeek(); if (w.n > 4) return NK_DRILLS[(new Date().getDate()) % NK_DRILLS.length][0]; const list = NK_WEEKS[w.n-1][2]; return list[(w.day-1) % list.length]; }
+function nkStart(key){
+  if (!S.nk.start){ S.nk.start = TODAY(); save(); }
+  const d = NK_DRILLS.find(x => x[0] === key);
+  nervBefore = null; go.keepRun = true; go("drill"); go.keepRun = false;
+  startRun(null, { ...d[3], nk: key });
+}
+function renderStyle(){
+  const w = nkWeek(); const cur = Math.min(w.n, 4);
+  $("#nk-wk-sub").textContent = w.started ? (w.n > 4 ? "You've finished the 4 weeks. Keep going with a mixed drill each day." : `Week ${w.n}, day ${w.day}. One drill a day, about 10 minutes with the review.`) : "Starts the day you do your first drill. One drill a day, about 10 minutes.";
+  $("#nk-plan").innerHTML = NK_WEEKS.map((x,i) => `<div class="nk-week ${i+1===cur && w.n<=4 ? "now" : (i+1<w.n ? "past" : "")}"><div class="n">${i+1<w.n?"✓":i+1}</div><div><b>Week ${i+1}: ${esc(x[0])}</b><small>${esc(x[1])}</small></div></div>`).join("");
+  const tk = nkTodayKey(); const td = NK_DRILLS.find(x => x[0] === tk);
+  $("#nk-today").textContent = (nkDoneToday() ? "Do another: " : "Today: ") + td[1];
+  $("#nk-today-note").textContent = nkDoneToday() ? "Today's drill is done ✓. Extra reps still earn XP." : td[2];
+  $("#nk-drills").innerHTML = NK_DRILLS.map(d => `<div class="wk"><div class="d">${d[0]==="spot"||d[0]==="intr"?"⚡":"🎙"}</div><div class="tx"><b>${esc(d[1])}</b><small>${esc(d[2])}</small></div><button class="primary" data-nk="${d[0]}">Go</button></div>`).join("");
+  const reps = S.sessions.filter(r => r.nk).slice(-6).reverse();
+  $("#nk-hist").innerHTML = reps.length ? reps.map(r => { const d = NK_DRILLS.find(x => x[0] === r.nk); return `<li><b>${esc(d ? d[1] : r.nk)}</b> <span class="muted small">· ${new Date(r.t).toLocaleDateString(undefined,{day:"numeric",month:"short"})}</span><div class="muted small">${r.wpm ? r.wpm + " words/min" : "No transcript"}${r.fill != null && r.wpm ? " · " + r.fill + " fillers" : ""} · ${r.spoken} s</div></li>`; }).join("") : `<li class="muted small">No drills yet. Your pace and filler count will show here.</li>`;
+}
+$("#nk-today").onclick = () => nkStart(nkTodayKey());
+$("#nk-drills").addEventListener("click", e => { const b = e.target.closest("[data-nk]"); if (b) nkStart(b.dataset.nk); });
+$("#nk-habits").innerHTML = NK_HABITS.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#nk-phrases").innerHTML = NK_PHRASES.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#nk-press").innerHTML = NK_PRESS.map(t => `<li style="margin:6px 0">${esc(t)}</li>`).join("");
 
 /* ---------- calm ---------- */
 $("#calm-steps").innerHTML = CALM.map((c,i) => `<div class="step" id="cs-${i}"><div class="n">${i+1}</div><div><b>${esc(c[0])}</b><div class="muted small">${esc(c[1])}</div></div></div>`).join("");
