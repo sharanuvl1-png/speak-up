@@ -240,6 +240,7 @@ details.set > summary::-webkit-details-marker{display:none}
   </div>
 
   <div class="tiles">
+    <button class="tile" data-go="learn" style="grid-column:1/-1"><span class="ico o">▶️</span><b>Video library</b><small>Leader voice, confidence, pressure, body language, articulating your thoughts</small></button>
     <button class="tile" data-go="calm"><span class="ico t">🌬</span><b>Calm in 90 s</b><small>Breathing routine before you speak</small></button>
     <button class="tile" data-go="warm"><span class="ico o">🚀</span><b>Meeting warm-up</b><small>Plan and rehearse your first 30 s</small></button>
     <button class="tile" data-go="kit"><span class="ico v">🧭</span><b>Frameworks</b><small>PREP, headline first and more</small></button>
@@ -382,6 +383,11 @@ details.set > summary::-webkit-details-marker{display:none}
     <ul class="list" id="buytime"></ul>
   </div>
   <div class="card">
+    <h2><span class="ico b">📚</span>Business words leaders use</h2>
+    <p class="muted small">Use these to say support results in the language of the business. Tap one to see what it means and a line to try. Put in your own numbers.</p>
+    <div id="biz-words"></div>
+  </div>
+  <div class="card">
     <h2 id="biz-lens"><span class="ico b">💼</span>Business lens: say it like a business leader</h2>
     <p class="muted small">Same work, framed in what leadership cares about: revenue, cost, customers, risk and strategy. Plug in your own numbers; this app never guesses them.</p>
     <div id="lens"></div>
@@ -449,10 +455,17 @@ details.set > summary::-webkit-details-marker{display:none}
     <h2><span class="ico o">▶️</span>Watch and learn</h2>
     <p class="muted small">Short videos for each skill. Watch one, then do the drill.</p>
     <div id="nk-vids"></div>
+    <button class="ghost" data-go="learn" style="margin-top:8px;width:100%">Open full video library (10 topics)</button>
   </div>
   <div class="card">
     <h2><span class="ico v">🎯</span>Drills</h2>
     <div id="nk-drills"></div>
+  </div>
+  <div class="card">
+    <h2><span class="ico t">🗣</span>2-minute voice warm-up</h2>
+    <p class="muted small">Do it before a big meeting, in the car or a quiet room. It wakes up your voice so the first sentence comes out clear.</p>
+    <div id="nk-voice"></div>
+    <details><summary class="small">Tongue twisters for crisp words</summary><ul class="list" id="nk-tt"></ul></details>
   </div>
   <div class="card">
     <h2><span class="ico b">⚡</span>Under pressure</h2>
@@ -469,10 +482,25 @@ details.set > summary::-webkit-details-marker{display:none}
     <ul class="list" id="nk-phrases"></ul>
   </div>
   <div class="card">
+    <h2><span class="ico v">❓</span>Smart questions to ask in meetings</h2>
+    <p class="muted small">Curious, business-minded questions. Asking one early gets you speaking in the first five minutes.</p>
+    <ul class="list" id="nk-qs"></ul>
+  </div>
+  <div class="card">
     <h2><span class="ico b">📈</span>Your voice check</h2>
     <p class="muted small">Aim for about 120 to 150 words a minute and zero fillers. Turn on the live transcript to measure (Chrome).</p>
     <ul class="list" id="nk-hist"></ul>
   </div>
+</section>
+
+<!-- VIDEO LIBRARY -->
+<section class="view" id="v-learn">
+  <div class="nk-hero">
+    <h2>Video library</h2>
+    <p id="lib-sub">Tap a video to open it on YouTube.</p>
+  </div>
+  <div id="lib"></div>
+  <p class="muted small" style="margin:0 4px 12px">Named videos were checked on 5 Dec 2026. "YouTube search" links open fresh results, so pick a short one.</p>
 </section>
 
 <!-- PROGRESS -->
@@ -591,7 +619,8 @@ const CATS = {
   speak: "Speak up in meetings",
   any: "Everyday impromptu",
   style: "Calm & curious",
-  press: "Pressure round"
+  press: "Pressure round",
+  explain: "Explain it simply"
 };
 const PROMPTS = [
   // business leader
@@ -666,6 +695,7 @@ const PROMPTS = [
   ["press","bluf","\"The CEO is here. Give us your area in one sentence.\""],
   ["press","scr","\"We're behind plan. What's your part in that?\""]
 ];
+[["Cost to serve"],["Churn"],["Net revenue retention"],["Customer lifetime value"],["Unit economics"],["Operating leverage"],["Return on investment"],["A leading indicator"],["Why customer support matters to revenue"],["How AI will change customer support"],["What your team does, to someone at a dinner party"],["Why a happy customer is cheaper than a new one"]].forEach(([t]) => PROMPTS.push(["explain","calm","Explain simply: " + t + "."]));
 const INTERRUPTS = [
   "Interruption: \"Sorry, can you get to the point?\"",
   "Interruption: \"What's the number?\"",
@@ -703,6 +733,7 @@ const NK_DRILLS = [
   ["short", "Short sentences", "60 seconds. Every sentence under 12 words. Voice drops at the end.", { cat:"style", fw:"calm", prep:5, dur:60 }],
   ["biz", "Business so-what", "90 seconds on a business question, in the calm-view frame.", { cat:"biz", fw:"calm", prep:5, dur:90 }],
   ["spot", "Put on the spot", "No thinking time. A tough question, 45 seconds, straight in.", { cat:"press", prep:0, dur:45 }],
+  ["explain", "Explain it simply", "Explain a business idea in 45 seconds, as if to a smart 12-year-old. Builds clear thinking.", { cat:"explain", fw:"calm", prep:5, dur:45 }],
   ["intr", "Interrupted", "Tough question, and you get interrupted halfway. Stay calm, restate the headline.", { cat:"press", prep:0, dur:60, interrupt:true }]
 ];
 // YouTube links checked 5 Dec 2026. yt() builds a YouTube search link.
@@ -715,19 +746,85 @@ const VIDEOS = {
   sinek: ["Start with why", "Simon Sinek · TEDx · the business why first", "https://www.youtube.com/watch?v=u4ZoJKF_VuA"],
   stress: ["How to make stress your friend", "Kelly McGonigal · TED · pressure as fuel", "https://www.youtube.com/watch?v=RcGyVTAoXEU"],
   cuddy: ["Your body language may shape who you are", "Amy Cuddy · TED · calm, open posture", "https://www.youtube.com/watch?v=Ks-_Mh1QhMc"],
+  sinek2: ["Why good leaders make you feel safe", "Simon Sinek · TED · how leaders earn trust", "https://www.youtube.com/watch?v=lmyZMtPVodo"],
+  winston: ["How to speak", "Patrick Winston · MIT · structure any talk (1 hr, worth it)", "https://www.youtube.com/watch?v=Unzc731iCUY"],
+  vicky: ["How I became articulate with my speaking", "Vicky Zhao · 5 practical habits", "https://www.youtube.com/watch?v=2keDURo-1o8"],
+  huang: ["How to articulate your thoughts more clearly", "Matt Huang · organise thoughts before you speak", "https://www.youtube.com/watch?v=JHmAS4q-GqY"],
+  koe: ["How to articulate your thoughts intelligently", "Dan Koe · thinking clearly out loud", "https://www.youtube.com/watch?v=DKT6m_8vCkA"],
+  ivan: ["The skill of self confidence", "Dr. Ivan Joseph · TEDx · confidence is trainable", "https://www.youtube.com/watch?v=w-HYZv6HzAs"],
+  brene: ["The power of vulnerability", "Brené Brown · TED · courage to be seen", "https://www.youtube.com/watch?v=iCvmsMzlF7o"],
+  headlee: ["10 ways to have a better conversation", "Celeste Headlee · TED · listening and clarity", "https://www.youtube.com/watch?v=R1vskiVDwl4"],
+  story: ["The magical science of storytelling", "David JP Phillips · TEDx · stories that land", "https://www.youtube.com/watch?v=Nj-hdQMa3uA"],
+  duarte: ["The secret structure of great talks", "Nancy Duarte · TEDx · how great presenters build a talk", "https://www.youtube.com/watch?v=1nYFpuc2Umk"],
+  anderson: ["TED's secret to great public speaking", "Chris Anderson · TED · one clear idea", "https://www.youtube.com/watch?v=-FOCpMAww28"],
+  pease: ["Body language, the power is in the palm of your hands", "Allan Pease · TEDx · hands and trust", "https://www.youtube.com/watch?v=ZZZ7k8cMA-4"],
+  sLeader: ["More: how to speak like a leader", "YouTube search", yt("how to speak like a leader communication")],
+  sVoice: ["More: improve your speaking voice", "YouTube search", yt("how to improve your speaking voice deeper clearer")],
+  sConf: ["More: build confidence speaking", "YouTube search", yt("build confidence speaking in meetings")],
+  sExec: ["More: executive presence and presentations", "YouTube search", yt("executive presence communication presentation")],
+  sChoke: ["Why we choke under pressure", "Sian Beilock · YouTube search", yt("Sian Beilock why we choke under pressure")],
+  sSigh: ["Calm down fast: the physiological sigh", "YouTube search", yt("physiological sigh calm down fast")],
+  sBody: ["More: confident body language", "YouTube search", yt("confident body language at work meetings")],
   fillers: ["How to stop saying um and uh", "YouTube search · pick a short one", yt("how to stop saying um and uh filler words")],
   concise: ["Speaking concisely", "YouTube search · short, clear sentences", yt("how to speak concisely and clearly")],
   impromptu: ["Answering tough questions on the spot", "YouTube search · executive Q&A", yt("how to answer tough questions on the spot executive")]
 };
+const LIB = [
+  ["🧭", "Speak like a leader", ["sinek","sinek2","sLeader"]],
+  ["🧠", "Articulate your thoughts", ["winston","vicky","huang","koe","concise"]],
+  ["🎙", "Improve your voice", ["treasure","fillers","sVoice"]],
+  ["💪", "Build confidence", ["ivan","brene","sConf"]],
+  ["💬", "Communicate better", ["headlee","story"]],
+  ["📊", "Executive communication and presentations", ["duarte","anderson","sExec"]],
+  ["⚡", "Handle pressure, stay calm", ["stress","sChoke","sSigh"]],
+  ["🎯", "When you're put on the spot", ["abrahams","impromptu"]],
+  ["🧍", "Body language", ["cuddy","pease","sBody"]],
+  ["🎧", "Nikhil Kamath's style", ["nikhil","wtf"]]
+];
 const VSEC = { style:["nikhil","wtf","treasure","abrahams","sinek","stress","cuddy"], calm:["stress","cuddy","treasure"], kit:["abrahams","sinek","impromptu"] };
-const vidHTML = k => { const v = VIDEOS[k]; return `<a class="vid" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl">▶</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
-document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join(""));
+const vidHTML = k => { const v = VIDEOS[k]; const w = S.watched && S.watched[k]; return `<a class="vid" data-vk="${k}" href="${esc(v[2])}" target="_blank" rel="noopener"><span class="pl" ${w?'style="background:var(--good)"':""}>${w?"✓":"▶"}</span><span><b>${esc(v[0])}</b><small>${esc(v[1])}</small></span></a>`; };
+function renderLib(){
+  const n = Object.keys(S.watched).length, tot = LIB.reduce((a,t) => a + t[2].length, 0);
+  $("#lib-sub").textContent = `${n} watched. Tap a video to open it on YouTube. Each one you watch earns 2 XP.`;
+  $("#lib").innerHTML = LIB.map(t => `<div class="card"><h2><span class="ico o">${t[0]}</span>${esc(t[1])}</h2>${t[2].map(vidHTML).join("")}</div>`).join("");
+}
+document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
+setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
 const NK_WEEK_VID = [["treasure","fillers"],["concise","abrahams"],["sinek"],["stress","impromptu"]];
-const NK_DRILL_VID = { pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
+const NK_DRILL_VID = { explain:"huang", pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
+const VOICE = [
+  ["Breathe low", "Hand on your belly. Breathe in so your belly moves, not your shoulders. 5 slow breaths."],
+  ["Hum", "Lips closed, hum on a comfortable note for 10 seconds. Feel the buzz in your lips. 3 times."],
+  ["Lip trill", "Blow air through loose lips like a motorboat, sliding low to high. 3 times."],
+  ["Over-articulate", "Say \"red leather, yellow leather\" slowly, moving your mouth more than usual. 5 times."],
+  ["Read aloud", "Read one paragraph aloud at half speed, pausing at every full stop."]
+];
+const TWISTERS = ["Red leather, yellow leather.", "Unique New York, you know you need unique New York.", "The tip of the tongue, the teeth, the lips.", "She sells seashells by the seashore.", "Truly rural, truly rural.", "Six thick thistle sticks."];
+const SMARTQ = [
+  ["\"What problem are we really solving for the customer?\"", "Brings the room back to the customer, which is your home ground."],
+  ["\"How will we know this worked? What number moves?\"", "Business-leader question. Shows you think in outcomes."],
+  ["\"What does this cost us if we do nothing?\"", "Frames risk and cost, not just effort."],
+  ["\"Who else is affected downstream?\"", "Shows cross-functional thinking."],
+  ["\"What's the one thing that would make this fail?\"", "Calm, curious challenge without sounding negative."],
+  ["\"Why do you think that is?\"", "Nikhil's favourite. Gets to the real reason."],
+  ["\"If we had half the budget, what would we keep?\"", "Forces priorities. Executives love this."]
+];
+const BIZWORDS = [
+  ["Cost to serve", "Total cost of supporting a customer or a contact.", "\"This change lowers our cost to serve by about [your number] per contact.\""],
+  ["Churn / retention", "Customers who leave vs. stay. Support quality is a big driver.", "\"Accounts with slow resolution churn more. Fixing that protects retention.\""],
+  ["Net revenue retention (NRR)", "Revenue kept from existing customers, including upsell, minus churn.", "\"Support protects NRR by keeping our largest accounts happy.\""],
+  ["Customer lifetime value (LTV)", "Total revenue a customer brings over the relationship.", "\"A great support experience extends lifetime value.\""],
+  ["Unit economics", "Cost and value per unit, like per contact or per customer.", "\"Our unit economics improve as self-service grows.\""],
+  ["Operating leverage", "Growing output faster than cost.", "\"Automation gives us operating leverage: more volume, same team.\""],
+  ["Capacity planning", "Matching staff to forecast demand.", "\"Our capacity plan covers the launch without new hires.\""],
+  ["ROI / payback period", "Return on an investment and how fast it pays back.", "\"This tool pays back in about [months] through fewer contacts.\""],
+  ["Leading vs lagging indicator", "Early signal vs. after-the-fact result.", "\"Backlog age is a leading indicator of churn.\""],
+  ["Trade-off", "What you give up to get something.", "\"The trade-off is slightly longer handle time for much higher first-contact resolution.\""]
+];
 const NK_WEEKS = [
   ["The pause", "Silence is your friend. Kill the fillers.", ["pause","pause","short"]],
   ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","short","pause"]],
-  ["Business so-what", "Link every answer to customers, cost or revenue.", ["biz","biz","short"]],
+  ["Business so-what", "Link every answer to customers, cost or revenue.", ["biz","explain","biz"]],
   ["Pressure", "Surprise questions and interruptions.", ["spot","intr","spot"]]
 ];
 
@@ -814,7 +911,7 @@ let S;
 function load(){
   try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { S = {}; }
   S.sessions ||= []; S.ch ||= {}; S.prefs ||= { cat: "biz", fw: "auto", prep: 10, dur: 60, rec: true, stt: false }; S.warm ||= {};
-  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.nk ||= { start: null, days: {} }; S.nk.days ||= {}; S.warmN ||= 0; S.dailyDone ||= 0;
+  S.badges ||= {}; S.daily ||= {}; S.chx ||= {}; S.calmN ||= 0; S.nk ||= { start: null, days: {} }; S.watched ||= {}; S.nk.days ||= {}; S.warmN ||= 0; S.dailyDone ||= 0;
   if (typeof S.xp !== "number") S.xp = S.sessions.reduce((a,r) => a + repXP(r), 0);
 }
 function repXP(r){ return (r.spoken >= 3 ? 10 + Math.floor((r.spoken||0)/10) : 0) + (r.prep === 0 && r.spoken >= 3 ? 5 : 0); }
@@ -917,17 +1014,18 @@ function dailyMark(k){
 }
 
 /* ---------- navigation ---------- */
-const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."] };
+const TITLES = { home:["Speak Up","Get past the first minute. Your confident self shows up sooner."], drill:["Hot seat","Practise being put on the spot."], warm:["Warm up","Do your first five minutes before the meeting."], kit:["Toolkit","Frameworks, opening lines and the business lens."], calm:["Calm","Settle your body, then speak."], prog:["Progress","Small reps add up."], style:["Speak like Nikhil","Calm, clear and steady under pressure."], learn:["Video library","Leadership, voice, confidence, pressure and more."] };
 function go(v){
   if (v !== "drill" && run.active) stopRun(true);
   $$("section.view").forEach(s => s.classList.toggle("on", s.id === "v-"+v));
-  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style") && b.dataset.go==="home")));
+  $$("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === v || ((v==="warm"||v==="style"||v==="learn") && b.dataset.go==="home")));
   $("#hdr").textContent = TITLES[v][0]; $("#sub").textContent = TITLES[v][1];
   document.querySelector("header").classList.toggle("hero-on", v === "home");
   if (v === "home") renderHome();
   if (v === "prog") renderProg();
   if (v === "drill" && !go.keepRun) showDrill("setup");
   if (v === "style") renderStyle();
+  if (v === "learn") renderLib();
   window.scrollTo(0,0);
   try { history.replaceState(null, "", "#"+v); } catch {}
 }
@@ -1248,6 +1346,10 @@ $("#nk-today").onclick = () => nkStart(nkTodayKey());
 $("#nk-drills").addEventListener("click", e => { const b = e.target.closest("[data-nk]"); if (b) nkStart(b.dataset.nk); });
 $("#nk-habits").innerHTML = NK_HABITS.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
 $("#nk-phrases").innerHTML = NK_PHRASES.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#nk-voice").innerHTML = VOICE.map((v,i) => `<div class="step"><div class="n">${i+1}</div><div><b>${esc(v[0])}</b><div class="muted small">${esc(v[1])}</div></div></div>`).join("");
+$("#nk-tt").innerHTML = TWISTERS.map(t => `<li>${esc(t)}</li>`).join("");
+$("#nk-qs").innerHTML = SMARTQ.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#biz-words").innerHTML = BIZWORDS.map(w => `<details><summary>${esc(w[0])}</summary><p class="small">${esc(w[1])}</p><p class="small muted">${esc(w[2])}</p></details>`).join("");
 $("#nk-press").innerHTML = NK_PRESS.map(t => `<li style="margin:6px 0">${esc(t)}</li>`).join("");
 
 /* ---------- calm ---------- */
