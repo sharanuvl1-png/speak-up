@@ -461,6 +461,18 @@ details.set > summary::-webkit-details-marker{display:none}
     <h2><span class="ico v">🎯</span>Drills</h2>
     <div id="nk-drills"></div>
   </div>
+  <div class="card" style="border:2px solid var(--accent)">
+    <h2><span class="ico o">✂️</span>Crisp answers</h2>
+    <p class="muted small">For when you talk a lot. Answer first, then stop.</p>
+    <ol id="crisp-rules" style="padding-left:20px;margin:6px 0"></ol>
+    <details><summary class="small">Padding phrases to drop</summary><p class="small muted" id="crisp-pad"></p></details>
+  </div>
+  <div class="card">
+    <h2><span class="ico v">✍️</span>Trim it</h2>
+    <p class="muted small">Type or paste an answer you gave (or plan to give). See how long it is, what to cut, and your headline.</p>
+    <textarea id="trim-in" placeholder="So basically, what I wanted to say is that I think the team has been doing really well..."></textarea>
+    <div id="trim-out" class="hide" style="margin-top:8px"></div>
+  </div>
   <div class="card">
     <h2><span class="ico t">🗣</span>2-minute voice warm-up</h2>
     <p class="muted small">Do it before a big meeting, in the car or a quiet room. It wakes up your voice so the first sentence comes out clear.</p>
@@ -734,6 +746,8 @@ const NK_DRILLS = [
   ["biz", "Business so-what", "90 seconds on a business question, in the calm-view frame.", { cat:"biz", fw:"calm", prep:5, dur:90 }],
   ["spot", "Put on the spot", "No thinking time. A tough question, 45 seconds, straight in.", { cat:"press", prep:0, dur:45 }],
   ["explain", "Explain it simply", "Explain a business idea in 45 seconds, as if to a smart 12-year-old. Builds clear thinking.", { cat:"explain", fw:"calm", prep:5, dur:45 }],
+  ["oneline", "One-sentence answer", "15 seconds, hard stop. One sentence with your answer, then silence.", { cat:"press", fw:"bluf", prep:3, dur:15, crisp:true }],
+  ["squeeze", "Squeeze it: 60, 30, 15", "Same question three times, each shorter. Keep only what matters.", { cat:"biz", fw:"bluf", prep:5, dur:60, squeeze:[60,30,15], crisp:true }],
   ["intr", "Interrupted", "Tough question, and you get interrupted halfway. Stay calm, restate the headline.", { cat:"press", prep:0, dur:60, interrupt:true }]
 ];
 // YouTube links checked 5 Dec 2026. yt() builds a YouTube search link.
@@ -791,7 +805,17 @@ function renderLib(){
 document.addEventListener("click", e => { const a = e.target.closest("[data-vk]"); if (!a) return; const k = a.dataset.vk; if (!S.watched[k]){ S.watched[k] = Date.now(); award(2, "video"); flashReward(); const pl = a.querySelector(".pl"); pl.textContent = "✓"; pl.style.background = "var(--good)"; } });
 setTimeout(() => document.querySelectorAll(".vids").forEach(el => el.innerHTML = VSEC[el.dataset.sec].map(vidHTML).join("")));
 const NK_WEEK_VID = [["treasure","fillers"],["concise","abrahams"],["sinek"],["stress","impromptu"]];
-const NK_DRILL_VID = { explain:"huang", pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
+const NK_DRILL_VID = { oneline:"concise", squeeze:"vicky", explain:"huang", pause:"treasure", short:"concise", biz:"sinek", spot:"abrahams", intr:"impromptu" };
+const CRISP = [
+  "Answer the question in your first sentence. \"Yes, because…\" or \"The short answer is…\"",
+  "One point, not three. If they want more, they'll ask.",
+  "Skip the warm-up. No \"So basically, what I wanted to say is…\"",
+  "Use a number instead of a paragraph.",
+  "Land it with a full stop, not \"so yeah…\" or \"…and things like that\".",
+  "Then stop. Count two seconds of silence. Let them respond.",
+  "Ask yourself after: did that answer the question asked?"
+];
+const PADDING = ["so basically","basically","what i wanted to say is","what i want to say is","i just wanted to","i think that","to be honest","honestly","at the end of the day","in order to","kind of","sort of","actually","really","very","just","you know","i mean","so yeah","and all that","and things like that","as i said","like i said","if that makes sense","does that make sense","the thing is","going forward","i would say that"];
 const VOICE = [
   ["Breathe low", "Hand on your belly. Breathe in so your belly moves, not your shoulders. 5 slow breaths."],
   ["Hum", "Lips closed, hum on a comfortable note for 10 seconds. Feel the buzz in your lips. 3 times."],
@@ -823,7 +847,7 @@ const BIZWORDS = [
 ];
 const NK_WEEKS = [
   ["The pause", "Silence is your friend. Kill the fillers.", ["pause","pause","short"]],
-  ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","short","pause"]],
+  ["Short, plain sentences", "One idea per sentence. Voice drops at the end.", ["short","squeeze","oneline"]],
   ["Business so-what", "Link every answer to customers, cost or revenue.", ["biz","explain","biz"]],
   ["Pressure", "Surprise questions and interruptions.", ["spot","intr","spot"]]
 ];
@@ -1181,7 +1205,8 @@ function tick(){
   if (run.opts.interrupt && el >= run.dur*0.45){
     if (!run.hit){ run.hit = pick(INTERRUPTS); if (navigator.vibrate) try { navigator.vibrate([200,80,200]); } catch {} }
     $("#run-cue").classList.add("hit"); $("#run-cue").textContent = run.hit + " Breathe. \"Fair. The short answer is…\"";
-  } else $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
+  } else if (run.opts.crisp && run.dur - el <= 4) { $("#run-cue").textContent = "Land it. Full stop. Then silence."; }
+  else $("#run-cue").textContent = segs[i][0] + ": " + segs[i][1];
   run.spoken = el;
   if (el >= run.dur) stopRun();
 }
@@ -1228,6 +1253,14 @@ function review(){
     kpi.classList.remove("hide");
     $("#rev-transcript").innerHTML = `<details><summary>What you said (rough transcript)</summary><p class="small">${esc(run.transcript)}</p></details>`;
   } else { run.analysis = null; kpi.classList.add("hide"); $("#rev-transcript").innerHTML = ""; }
+  $("#rev-crisp")?.remove();
+  if (run.opts?.crisp){
+    const sq = run.opts.squeeze, i = sq ? sq.indexOf(run.dur) : -1, nx = sq && i > -1 ? sq[i+1] : null;
+    const w = run.analysis ? run.analysis.words : null, target = Math.round(run.dur * 2.3);
+    const used = Math.round(run.spoken), stopped = used < run.dur - 1;
+    $("#rev-card").insertAdjacentHTML("beforeend", `<div id="rev-crisp" style="margin-top:10px"><div class="kpi"><div><b>${used < 5 ? "Very short" : stopped ? "Stopped early ✓" : "Ran to the buzzer"}</b>${used < 5 ? "Make sure you gave a full answer: view plus one reason." : stopped ? `Finished in ${used} s. That's crisp.` : "Next time, land it and stop before time runs out."}</div><div><b>${w != null ? w + " words" : "Word count"}</b>${w != null ? (w <= target ? "Within the crisp limit." : `Aim for under ${target}.`) : "Turn on the live transcript to count."}</div></div><p class="small" style="margin:8px 0 0">Did your <b>first sentence</b> answer the question? If not, that's the one fix for next time.</p>${nx ? `<button class="primary big" id="rev-squeeze" style="margin-top:8px">Now say it in ${nx} s ▶</button>` : sq ? `<p class="small" style="margin:8px 0 0">🎉 Squeezed from ${sq[0]} s to ${sq[sq.length-1]} s. What you kept is your real answer.</p>` : ""}</div>`);
+    if (nx) $("#rev-squeeze").onclick = () => { const p = run.prompt; saveRep(false); startRun(p, { ...run.opts, dur: nx, prep: 3 }); };
+  }
   $("#rev-rates").innerHTML = RATES.map(([k,l]) => `<p class="q">${esc(l)}</p><div class="rate" id="r-${k}"></div>`).join("");
   RATES.forEach(([k]) => rateRow($("#r-"+k), null, v => ratings[k] = v));
   rateRow($("#nerv-after"), null, v => nervAfter = v);
@@ -1346,6 +1379,23 @@ $("#nk-today").onclick = () => nkStart(nkTodayKey());
 $("#nk-drills").addEventListener("click", e => { const b = e.target.closest("[data-nk]"); if (b) nkStart(b.dataset.nk); });
 $("#nk-habits").innerHTML = NK_HABITS.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
 $("#nk-phrases").innerHTML = NK_PHRASES.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
+$("#crisp-rules").innerHTML = CRISP.map(t => `<li style="margin:6px 0">${esc(t)}</li>`).join("");
+$("#crisp-pad").textContent = PADDING.map(x => "\u201C" + x + "\u201D").join(", ");
+$("#trim-in").oninput = () => {
+  const t = $("#trim-in").value.trim(); const out = $("#trim-out");
+  if (!t){ out.classList.add("hide"); return; }
+  const words = (t.match(/[A-Za-z0-9'%₹$.,-]+/g) || []).filter(w => /[A-Za-z0-9]/.test(w)).length;
+  const secs = Math.round(words / 2.4);
+  const low = " " + t.toLowerCase().replace(/[^a-z' ]+/g, " ").replace(/\s+/g, " ") + " ";
+  const found = PADDING.filter(x => low.includes(" " + x + " ")).sort((a,b) => b.length - a.length).filter((x,i,arr) => !arr.slice(0,i).some(y => y.includes(x)));
+  const sents = t.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const first = sents[0] || t;
+  const verdict = secs <= 20 ? "Crisp. 👌" : secs <= 45 ? "OK for an update. For a quick answer, cut to the headline." : "Long. Most leaders stop listening after about 30 seconds. Cut it to your headline plus one reason.";
+  out.innerHTML = `<div class="kpi"><div><b>${words} words · about ${secs} s</b>${esc(verdict)}</div><div><b>${sents.length} sentence${sents.length===1?"":"s"}</b>${sents.length > 4 ? "Try 2 or 3." : "Good."}</div></div>`
+    + (found.length ? `<p class="small" style="margin:8px 0 0"><b>Cut these:</b> ${found.map(x => "\u201C" + esc(x) + "\u201D").join(", ")}</p>` : `<p class="small" style="margin:8px 0 0">No padding phrases found.</p>`)
+    + `<div class="out" style="margin-top:8px"><b>Your headline?</b>\n${esc(first)}</div><p class="muted small">If someone heard only this sentence, would they have your answer? If not, rewrite it so they would, and put it first.</p>`;
+  out.classList.remove("hide");
+};
 $("#nk-voice").innerHTML = VOICE.map((v,i) => `<div class="step"><div class="n">${i+1}</div><div><b>${esc(v[0])}</b><div class="muted small">${esc(v[1])}</div></div></div>`).join("");
 $("#nk-tt").innerHTML = TWISTERS.map(t => `<li>${esc(t)}</li>`).join("");
 $("#nk-qs").innerHTML = SMARTQ.map(h => `<li><b>${esc(h[0])}</b><div class="muted small">${esc(h[1])}</div></li>`).join("");
